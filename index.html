@@ -3,74 +3,162 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>21xth Serenade — Fullstack Developer & Security Researcher</title>
-<meta name="description" content="Portfolio of 21xth Serenade: fullstack development, security research, and AOSP tinkering.">
+<title>21xth Serenade ♪ Portfolio</title>
+<meta name="description" content="21xth Serenade — fullstack developer, security researcher, AOSP tinkerer.">
+<link rel="icon" href="https://github.com/21xthSerenade.png">
 <style>
-:root{--bg:#07131a;--card:#0d2230;--text:#e6f4f8;--muted:#9fc3d1;--accent:#39c5cf;--accent2:#7dd3fc}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(1000px 500px at 80% -10%,#164e63,transparent),var(--bg);color:var(--text);line-height:1.65}
-a{color:var(--accent2);text-decoration:none}a:hover{text-decoration:underline}
-.wrap{max-width:1040px;margin:auto;padding:28px 20px 70px}
-nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.logo{font-weight:800;letter-spacing:.02em}.links{display:flex;gap:18px;flex-wrap:wrap}
-.hero{padding:56px 0 34px}.hero img{width:100%;border-radius:18px;border:1px solid #1e4356}
-h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.05;margin:34px 0 10px}
-.lead{font-size:1.15rem;color:var(--muted);max-width:760px}
-.btn{display:inline-block;background:var(--accent);color:#04202a;font-weight:700;padding:11px 18px;border-radius:999px;margin:14px 10px 0 0}
-.btn.ghost{background:transparent;color:var(--text);border:1px solid #2b5a70}
-section{margin-top:54px}h2{font-size:1.7rem;margin-bottom:14px}
+:root{--teal:#39c5bb;--teal2:#00a8a8;--pink:#ff6b9d;--ink:#17313a;--muted:#5b7a84;--paper:#f4fffd;--card:#ffffff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--ink);background:
+ radial-gradient(700px 380px at 90% -5%,rgba(57,197,187,.35),transparent 60%),
+ radial-gradient(600px 340px at -10% 30%,rgba(255,107,157,.22),transparent 60%),
+ linear-gradient(180deg,#eafffb,var(--paper) 40%,#eef7ff)}
+a{color:var(--teal2);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1060px;margin:auto;padding:22px 20px 70px}
+nav{position:sticky;top:14px;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:rgba(255,255,255,.82);backdrop-filter:blur(10px);border:2px solid #bdeee9;border-radius:999px;padding:10px 18px;box-shadow:0 8px 24px rgba(0,120,120,.10)}
+.logo{font-weight:900}.logo span{color:var(--pink)}
+.links{display:flex;gap:16px;flex-wrap:wrap;font-weight:600}
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:34px;align-items:center;padding:64px 0 30px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+.kicker{display:inline-block;background:#d9fbf6;border:1.5px dashed var(--teal);color:#087f7f;font-weight:800;padding:5px 13px;border-radius:999px}
+h1{font-size:clamp(2.4rem,6.5vw,4.4rem);line-height:1.03;margin:18px 0 12px}
+h1 .hl{background:linear-gradient(transparent 62%,#a7f3ea 62%)}
+.lead{color:var(--muted);font-size:1.12rem;max-width:620px}
+.btn{display:inline-block;background:var(--teal);color:#fff;font-weight:800;padding:12px 20px;border-radius:999px;margin:16px 10px 0 0;box-shadow:0 8px 18px rgba(57,197,187,.35)}
+.btn.pink{background:var(--pink);box-shadow:0 8px 18px rgba(255,107,157,.30)}
+.profile-card{background:var(--card);border:2px solid #bdeee9;border-radius:26px;padding:22px;text-align:center;box-shadow:0 18px 40px rgba(0,120,120,.13);transform:rotate(1.5deg)}
+.profile-card img.avatar{width:180px;height:180px;border-radius:50%;border:6px solid #d9fbf6;object-fit:cover}
+.profile-card img.banner{width:100%;border-radius:16px;margin-top:16px}
+.profile-card .name{font-weight:900;font-size:1.25rem;margin-top:12px}
+.profile-card .role{color:var(--muted)}
+section{margin-top:58px}
+.sec-head{display:flex;align-items:center;gap:12px}
+.sec-head .note{font-size:1.6rem;color:var(--pink)}
+h2{font-size:1.85rem;margin:0}
+.sec-sub{color:var(--muted);margin:6px 0 20px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.card{background:linear-gradient(160deg,#102b3c,var(--card));border:1px solid #1d4256;border-radius:16px;padding:20px}
+.card{background:var(--card);border:2px solid #d7f3ef;border-radius:20px;padding:20px;transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translateY(-4px) rotate(-.4deg);box-shadow:0 14px 30px rgba(0,120,120,.14)}
 .card h3{margin:0 0 8px}.card p{color:var(--muted);margin:0}
-.tags{display:flex;flex-wrap:wrap;gap:9px}.tag{border:1px solid #28566d;background:#0b2433;padding:6px 11px;border-radius:999px;font-size:.92rem}
-footer{margin-top:64px;color:var(--muted);border-top:1px solid #1d4256;padding-top:22px}
+.badge{display:inline-block;font-size:.78rem;font-weight:800;color:#087f7f;background:#d9fbf6;border-radius:999px;padding:3px 10px;margin-bottom:10px}
+.timeline{display:grid;gap:14px}
+.row{display:grid;grid-template-columns:150px 1fr;gap:16px;background:var(--card);border:2px solid #d7f3ef;border-radius:18px;padding:18px}
+@media(max-width:620px){.row{grid-template-columns:1fr}}
+.row .when{font-weight:900;color:var(--teal2)}.row p{margin:4px 0 0;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:9px}
+.tag{background:#fff;border:1.5px solid #a7e8e1;padding:7px 13px;border-radius:999px;font-weight:600}
+.tag:nth-child(3n){border-color:#ffc2d6}
+.contact{background:linear-gradient(135deg,#0fb5ae,#39c5bb 55%,#7de8df);color:#fff;border-radius:26px;padding:34px;text-align:center}
+.contact a{color:#fff;font-weight:800;text-decoration:underline}
+footer{margin-top:56px;text-align:center;color:var(--muted)}
+.eq{display:flex;gap:5px;justify-content:center;align-items:flex-end;height:34px;margin:18px 0 4px}
+.eq i{width:7px;background:var(--teal);border-radius:99px;animation:eq 1s ease-in-out infinite alternate}
+.eq i:nth-child(2){animation-delay:.15s;background:var(--pink)}.eq i:nth-child(3){animation-delay:.3s}
+.eq i:nth-child(4){animation-delay:.45s;background:var(--pink)}.eq i:nth-child(5){animation-delay:.6s}
+@keyframes eq{from{height:8px}to{height:32px}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <nav>
-  <div class="logo">21xth Serenade</div>
-  <div class="links"><a href="#about">About</a><a href="#projects">Projects</a><a href="#stack">Stack</a><a href="#contact">Contact</a></div>
+  <div class="logo">21xth<span>♪</span>Serenade</div>
+  <div class="links">
+    <a href="#about">About</a><a href="#focus">Focus</a><a href="#projects">Projects</a>
+    <a href="#stack">Stack</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
+  </div>
 </nav>
 
 <header class="hero">
-  <img src="assets/banner.svg" alt="21xth Serenade banner">
-  <h1>Fullstack developer.<br>Security researcher.<br>AOSP tinkerer.</h1>
-  <p class="lead">I build for the web, mobile, and Android, and I audit PHP, WordPress, SQL, and APIs in a local lab so things break there instead of in production.</p>
-  <a class="btn" href="https://github.com/21xthSerenade">GitHub</a>
-  <a class="btn ghost" href="mailto:ariefrhmns02@gmail.com">Email me</a>
+  <div>
+    <span class="kicker">♪ now playing: portfolio.exe</span>
+    <h1>Hi, I'm <span class="hl">21xth Serenade</span></h1>
+    <p class="lead">Fullstack developer by day, bug hunter by night. I build web and mobile apps, take Android apart for fun, and audit code until it confesses.</p>
+    <a class="btn" href="#projects">See my projects</a>
+    <a class="btn pink" href="https://github.com/21xthSerenade">GitHub profile</a>
+    <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="profile-card">
+    <img class="avatar" src="https://github.com/21xthSerenade.png" alt="21xth Serenade GitHub profile photo">
+    <div class="name">21xth Serenade</div>
+    <div class="role">Fullstack · Security · AOSP</div>
+    <img class="banner" src="assets/banner.svg" alt="Anime banner">
+  </div>
 </header>
 
 <section id="about">
-<h2>A bit about me</h2>
-<p>Most of my projects start with curiosity: a tool I wish existed, a device I want to understand properly, or a piece of code that looks like it is hiding something interesting. I work across the stack, from interfaces and APIs to databases, mobile apps, Android device trees, and kernels. Away from code, I am usually watching anime or reading manga. Evangelion has a permanent place in my head.</p>
+  <div class="sec-head"><span class="note">♪</span><h2>About me</h2></div>
+  <p class="sec-sub">The short version, no patch notes required.</p>
+  <div class="grid">
+    <article class="card"><span class="badge">BUILD</span><h3>Fullstack first</h3><p>Interfaces, APIs, databases, deployment. If it runs in a browser or on a phone, I probably want to build it end to end.</p></article>
+    <article class="card"><span class="badge">BREAK</span><h3>Security research</h3><p>Source-code audits of PHP, WordPress, SQL, and APIs, verified in a local lab and disclosed responsibly.</p></article>
+    <article class="card"><span class="badge">TINKER</span><h3>Android & AOSP</h3><p>Device trees, vendor blobs, kernels, and custom ROM experiments, mostly around Xiaomi hardware.</p></article>
+    <article class="card"><span class="badge">WATCH</span><h3>Anime powered</h3><p>Evangelion lives rent-free in my head. Miku teal is basically my brand color now.</p></article>
+  </div>
+</section>
+
+<section id="focus">
+  <div class="sec-head"><span class="note">♫</span><h2>What I focus on</h2></div>
+  <p class="sec-sub">Three tracks on repeat.</p>
+  <div class="grid">
+    <article class="card"><h3>Web & mobile apps</h3><p>Dashboards, tools, Flutter apps, and small products that solve annoying everyday problems.</p></article>
+    <article class="card"><h3>Bug bounty</h3><p>Broken access control, IDOR, injection, and the quiet little logic bugs everyone else scrolls past.</p></article>
+    <article class="card"><h3>Low-level curiosity</h3><p>Bootloaders, kernels, and understanding devices properly instead of just using them.</p></article>
+  </div>
 </section>
 
 <section id="projects">
-<h2>A few things I've built</h2>
-<div class="grid">
-  <article class="card"><h3><a href="https://github.com/21xthSerenade/meguri">meguri</a></h3><p>A lightweight, self-hosted multi-provider AI router with key rotation and failover, written in Go.</p></article>
-  <article class="card"><h3><a href="https://github.com/21xthSerenade/love-letter">love-letter</a></h3><p>A small JavaScript project with a personal touch.</p></article>
-  <article class="card"><h3><a href="https://github.com/21xthSerenade/OSINT-Scanner">OSINT-Scanner</a></h3><p>A Python scanner for open-source intelligence workflows.</p></article>
-  <article class="card"><h3><a href="https://github.com/21xthSerenade/device_xiaomi_gale">Xiaomi gale trees</a></h3><p>Device, vendor, and kernel tree work for AOSP on Xiaomi gale.</p></article>
-</div>
+  <div class="sec-head"><span class="note">♪</span><h2>Projects</h2></div>
+  <p class="sec-sub">A few tracks from the album. The full list lives on GitHub.</p>
+  <div class="grid">
+    <article class="card"><span class="badge">GO</span><h3><a href="https://github.com/21xthSerenade/meguri">meguri</a></h3><p>Self-hosted multi-provider AI router with key rotation and failover.</p></article>
+    <article class="card"><span class="badge">JAVASCRIPT</span><h3><a href="https://github.com/21xthSerenade/love-letter">love-letter</a></h3><p>A small web project with a personal touch.</p></article>
+    <article class="card"><span class="badge">PYTHON</span><h3><a href="https://github.com/21xthSerenade/OSINT-Scanner">OSINT-Scanner</a></h3><p>Scanner for open-source intelligence workflows.</p></article>
+    <article class="card"><span class="badge">AOSP</span><h3><a href="https://github.com/21xthSerenade/device_xiaomi_gale">Xiaomi gale trees</a></h3><p>Device, vendor, and kernel trees for custom ROM work.</p></article>
+    <article class="card"><span class="badge">FLUTTER</span><h3>Mobile experiments</h3><p>Notes apps and everyday tools built with Flutter and Dart.</p></article>
+    <article class="card"><span class="badge">SECURITY</span><h3>Plugin audits</h3><p>WordPress plugin source audits, lab-verified before disclosure.</p></article>
+  </div>
 </section>
 
 <section id="stack">
-<h2>Tools I use</h2>
-<div class="tags">
-<span class="tag">JavaScript</span><span class="tag">TypeScript</span><span class="tag">PHP</span><span class="tag">Python</span><span class="tag">Go</span><span class="tag">Dart</span><span class="tag">Java</span><span class="tag">C++</span>
-<span class="tag">React</span><span class="tag">Next.js</span><span class="tag">Vue</span><span class="tag">Flutter</span><span class="tag">Node.js</span><span class="tag">Laravel</span><span class="tag">WordPress</span>
-<span class="tag">MySQL</span><span class="tag">MariaDB</span><span class="tag">PostgreSQL</span><span class="tag">MongoDB</span><span class="tag">Redis</span>
-<span class="tag">Linux</span><span class="tag">Docker</span><span class="tag">Nginx</span><span class="tag">AWS</span><span class="tag">Cloudflare</span><span class="tag">Android / AOSP</span>
-</div>
+  <div class="sec-head"><span class="note">♫</span><h2>Tech stack</h2></div>
+  <p class="sec-sub">Instruments I can actually play.</p>
+  <div class="tags">
+    <span class="tag">JavaScript</span><span class="tag">TypeScript</span><span class="tag">PHP</span><span class="tag">Python</span>
+    <span class="tag">Go</span><span class="tag">Dart</span><span class="tag">Java</span><span class="tag">C / C++</span>
+    <span class="tag">React</span><span class="tag">Next.js</span><span class="tag">Vue</span><span class="tag">Flutter</span>
+    <span class="tag">Node.js</span><span class="tag">Laravel</span><span class="tag">WordPress</span>
+    <span class="tag">MySQL</span><span class="tag">MariaDB</span><span class="tag">PostgreSQL</span><span class="tag">MongoDB</span><span class="tag">Redis</span>
+    <span class="tag">Linux</span><span class="tag">Docker</span><span class="tag">Nginx</span><span class="tag">AWS</span>
+    <span class="tag">Cloudflare</span><span class="tag">Android / AOSP</span>
+  </div>
+</section>
+
+<section id="journey">
+  <div class="sec-head"><span class="note">♪</span><h2>Journey</h2></div>
+  <p class="sec-sub">How the setlist evolved.</p>
+  <div class="timeline">
+    <div class="row"><div class="when">Android era</div><div><strong>Custom ROMs & device trees</strong><p>Started by taking phones apart in software: device, vendor, and kernel trees for Xiaomi devices.</p></div></div>
+    <div class="row"><div class="when">App era</div><div><strong>Flutter & fullstack web</strong><p>Built mobile apps and web products end to end, frontend to database.</p></div></div>
+    <div class="row"><div class="when">Security era</div><div><strong>Bug bounty research</strong><p>Auditing PHP, WordPress, SQL, and APIs, verifying findings in a lab, disclosing responsibly.</p></div></div>
+    <div class="row"><div class="when">Now</div><div><strong>Building & breaking</strong><p>Same loop, better tools: ship it, test it, try to break it, fix it.</p></div></div>
+  </div>
 </section>
 
 <section id="contact">
-<h2>Contact</h2>
-<p><a href="https://facebook.com/21xthSerenade">Facebook</a> · <a href="https://instagram.com/MegurineX">Instagram</a> · <a href="https://x.com/21xth_Serenade">X</a> · <a href="mailto:ariefrhmns02@gmail.com">ariefrhmns02@gmail.com</a> · <a href="https://ko-fi.com/MegurineX">Ko-fi</a></p>
+  <div class="contact">
+    <h2>Say hi ♪</h2>
+    <p>
+      <a href="https://github.com/21xthSerenade">GitHub</a> ·
+      <a href="https://facebook.com/21xthSerenade">Facebook</a> ·
+      <a href="https://instagram.com/MegurineX">Instagram</a> ·
+      <a href="https://x.com/21xth_Serenade">X</a> ·
+      <a href="mailto:ariefrhmns02@gmail.com">Email</a> ·
+      <a href="https://ko-fi.com/MegurineX">Ko-fi</a>
+    </p>
+  </div>
 </section>
 
-<footer>Built with plain HTML and hosted on GitHub Pages.</footer>
+<footer>21xth Serenade ♪ hosted on GitHub Pages</footer>
 </div>
 </body>
 </html>
