@@ -1,164 +1,750 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>21xth Serenade ♪ Portfolio</title>
-<meta name="description" content="21xth Serenade — fullstack developer, security researcher, AOSP tinkerer.">
-<link rel="icon" href="https://github.com/21xthSerenade.png">
-<style>
-:root{--teal:#39c5bb;--teal2:#00a8a8;--pink:#ff6b9d;--ink:#17313a;--muted:#5b7a84;--paper:#f4fffd;--card:#ffffff}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--ink);background:
- radial-gradient(700px 380px at 90% -5%,rgba(57,197,187,.35),transparent 60%),
- radial-gradient(600px 340px at -10% 30%,rgba(255,107,157,.22),transparent 60%),
- linear-gradient(180deg,#eafffb,var(--paper) 40%,#eef7ff)}
-a{color:var(--teal2);text-decoration:none}a:hover{text-decoration:underline}
-.wrap{max-width:1060px;margin:auto;padding:22px 20px 70px}
-nav{position:sticky;top:14px;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:rgba(255,255,255,.82);backdrop-filter:blur(10px);border:2px solid #bdeee9;border-radius:999px;padding:10px 18px;box-shadow:0 8px 24px rgba(0,120,120,.10)}
-.logo{font-weight:900}.logo span{color:var(--pink)}
-.links{display:flex;gap:16px;flex-wrap:wrap;font-weight:600}
-.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:34px;align-items:center;padding:64px 0 30px}
-@media(max-width:760px){.hero{grid-template-columns:1fr}}
-.kicker{display:inline-block;background:#d9fbf6;border:1.5px dashed var(--teal);color:#087f7f;font-weight:800;padding:5px 13px;border-radius:999px}
-h1{font-size:clamp(2.4rem,6.5vw,4.4rem);line-height:1.03;margin:18px 0 12px}
-h1 .hl{background:linear-gradient(transparent 62%,#a7f3ea 62%)}
-.lead{color:var(--muted);font-size:1.12rem;max-width:620px}
-.btn{display:inline-block;background:var(--teal);color:#fff;font-weight:800;padding:12px 20px;border-radius:999px;margin:16px 10px 0 0;box-shadow:0 8px 18px rgba(57,197,187,.35)}
-.btn.pink{background:var(--pink);box-shadow:0 8px 18px rgba(255,107,157,.30)}
-.profile-card{background:var(--card);border:2px solid #bdeee9;border-radius:26px;padding:22px;text-align:center;box-shadow:0 18px 40px rgba(0,120,120,.13);transform:rotate(1.5deg)}
-.profile-card img.avatar{width:180px;height:180px;border-radius:50%;border:6px solid #d9fbf6;object-fit:cover}
-.profile-card img.banner{width:100%;border-radius:16px;margin-top:16px}
-.profile-card .name{font-weight:900;font-size:1.25rem;margin-top:12px}
-.profile-card .role{color:var(--muted)}
-section{margin-top:58px}
-.sec-head{display:flex;align-items:center;gap:12px}
-.sec-head .note{font-size:1.6rem;color:var(--pink)}
-h2{font-size:1.85rem;margin:0}
-.sec-sub{color:var(--muted);margin:6px 0 20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.card{background:var(--card);border:2px solid #d7f3ef;border-radius:20px;padding:20px;transition:transform .18s,box-shadow .18s}
-.card:hover{transform:translateY(-4px) rotate(-.4deg);box-shadow:0 14px 30px rgba(0,120,120,.14)}
-.card h3{margin:0 0 8px}.card p{color:var(--muted);margin:0}
-.badge{display:inline-block;font-size:.78rem;font-weight:800;color:#087f7f;background:#d9fbf6;border-radius:999px;padding:3px 10px;margin-bottom:10px}
-.timeline{display:grid;gap:14px}
-.row{display:grid;grid-template-columns:150px 1fr;gap:16px;background:var(--card);border:2px solid #d7f3ef;border-radius:18px;padding:18px}
-@media(max-width:620px){.row{grid-template-columns:1fr}}
-.row .when{font-weight:900;color:var(--teal2)}.row p{margin:4px 0 0;color:var(--muted)}
-.tags{display:flex;flex-wrap:wrap;gap:9px}
-.tag{background:#fff;border:1.5px solid #a7e8e1;padding:7px 13px;border-radius:999px;font-weight:600}
-.tag:nth-child(3n){border-color:#ffc2d6}
-.contact{background:linear-gradient(135deg,#0fb5ae,#39c5bb 55%,#7de8df);color:#fff;border-radius:26px;padding:34px;text-align:center}
-.contact a{color:#fff;font-weight:800;text-decoration:underline}
-footer{margin-top:56px;text-align:center;color:var(--muted)}
-.eq{display:flex;gap:5px;justify-content:center;align-items:flex-end;height:34px;margin:18px 0 4px}
-.eq i{width:7px;background:var(--teal);border-radius:99px;animation:eq 1s ease-in-out infinite alternate}
-.eq i:nth-child(2){animation-delay:.15s;background:var(--pink)}.eq i:nth-child(3){animation-delay:.3s}
-.eq i:nth-child(4){animation-delay:.45s;background:var(--pink)}.eq i:nth-child(5){animation-delay:.6s}
-@keyframes eq{from{height:8px}to{height:32px}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Takayuki</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800&family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script type="module" crossorigin src="/assets/index-BI1yeMoi.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-CIwOmp2L.css">
 </head>
-<body>
-<div class="wrap">
-<nav>
-  <div class="logo">21xth<span>♪</span>Serenade</div>
-  <div class="links">
-    <a href="#about">About</a><a href="#focus">Focus</a><a href="#projects">Projects</a>
-    <a href="#stack">Stack</a><a href="#journey">Journey</a><a href="#contact">Contact</a>
-  </div>
-</nav>
+<body class="transition-colors duration-500">
 
-<header class="hero">
-  <div>
-    <span class="kicker">♪ now playing: portfolio.exe</span>
-    <h1>Hi, I'm <span class="hl">21xth Serenade</span></h1>
-    <p class="lead">Fullstack developer by day, bug hunter by night. I build web and mobile apps, take Android apart for fun, and audit code until it confesses.</p>
-    <a class="btn" href="#projects">See my projects</a>
-    <a class="btn pink" href="https://github.com/21xthSerenade">GitHub profile</a>
-    <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-  </div>
-  <div class="profile-card">
-    <img class="avatar" src="https://github.com/21xthSerenade.png" alt="21xth Serenade GitHub profile photo">
-    <div class="name">21xth Serenade</div>
-    <div class="role">Fullstack · Security · AOSP</div>
-    <img class="banner" src="assets/banner.svg" alt="Anime banner">
-  </div>
-</header>
+    <div class="stars" id="starsContainer"></div>
 
-<section id="about">
-  <div class="sec-head"><span class="note">♪</span><h2>About me</h2></div>
-  <p class="sec-sub">The short version, no patch notes required.</p>
-  <div class="grid">
-    <article class="card"><span class="badge">BUILD</span><h3>Fullstack first</h3><p>Interfaces, APIs, databases, deployment. If it runs in a browser or on a phone, I probably want to build it end to end.</p></article>
-    <article class="card"><span class="badge">BREAK</span><h3>Security research</h3><p>Source-code audits of PHP, WordPress, SQL, and APIs, verified in a local lab and disclosed responsibly.</p></article>
-    <article class="card"><span class="badge">TINKER</span><h3>Android & AOSP</h3><p>Device trees, vendor blobs, kernels, and custom ROM experiments, mostly around Xiaomi hardware.</p></article>
-    <article class="card"><span class="badge">WATCH</span><h3>Anime powered</h3><p>Evangelion lives rent-free in my head. Miku teal is basically my brand color now.</p></article>
-  </div>
-</section>
+    <div id="terminalOverlay" class="fixed inset-0 z-[9999] bg-black/95 hidden flex-col p-6 md:p-10 font-mono text-matrix text-sm md:text-base h-screen w-screen overflow-hidden">
+        
+        <div class="flex-none flex justify-between items-center border-b border-matrix/40 pb-4 mb-4">
+            <span class="font-bold tracking-widest text-matrix">root@takayuki:~# <span class="animate-pulse">_</span></span>
+            <button onclick="window.toggleSudo()" class="text-matrix hover:text-white hover:scale-110 transition-all font-bold">
+                [ EXIT ]
+            </button>
+        </div>
+        
+    <div id="terminalOutput" class="flex-1 min-h-0 overflow-y-auto whitespace-pre-wrap leading-relaxed pr-2">        <span class="text-miku">Initialize sequence... OK</span><br>
+            <span class="text-miku">Accessing mainframe... GRANTED</span><br>
+            Welcome to the Takayuki Core System.<br>
+            Type <span class="text-white font-bold">'help'</span> to see available commands.<br><br>
+        </div>
+        
+        <div class="flex-none flex items-center gap-3 pt-4 border-t border-matrix/20 mt-2">
+            <span class="text-miku font-bold whitespace-nowrap">guest@takayuki:~$</span>
+            <input type="text" id="terminalInput" class="flex-1 bg-transparent border-none outline-none text-matrix placeholder-matrix/40 font-bold focus:ring-0 p-0" placeholder="Execute command..." autocomplete="off" spellcheck="false">
+        </div>
+        
+    </div>
+    <nav class="fixed w-full top-0 z-50 px-4 py-4 md:px-8">
+        <div class="max-w-6xl mx-auto glass-card rounded-full px-6 py-3 flex justify-between items-center border border-white/40 shadow-xl">
+            <a href="#home" class="text-2xl font-black bg-clip-text text-transparent bg-gradient-to-r from-galaxy-dark to-miku-dark glitch">
+                <span data-en="Takayuki" data-jp="タカユキ">Takayuki</span>
+            </a>
+            <div class="hidden md:flex space-x-8 text-sm font-bold">
+                <a href="#home" class="nav-btn text-slate-400 hover:text-miku transition-colors" data-en="Home" data-jp="ホーム">Home</a>
+                <a href="#projects" class="nav-btn text-slate-400 hover:text-miku transition-colors" data-en="Works" data-jp="プロジェクト">Works</a>
+                <a href="#lab" class="nav-btn text-slate-400 hover:text-miku transition-colors" data-en="Labs" data-jp="研究所">Labs</a>
+                <a href="#logs" class="nav-btn text-slate-400 hover:text-miku transition-colors" data-en="Logs" data-jp="ログ">Logs</a>
+                <a href="#certificates" class="nav-btn text-slate-400 hover:text-miku transition-colors" data-en="Awards" data-jp="実績">Awards</a>
+                <a href="#about" class="nav-btn text-slate-400 hover:text-miku transition-colors" data-en="About" data-jp="私について">About</a>
+                <a href="#contact" class="nav-btn text-slate-400 hover:text-miku transition-colors" data-en="Contact" data-jp="連絡先">Contact</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <button onclick="window.toggleSudo()" class="hidden text-white md:block bg-slate-100 dark:bg-slate-800 p-2 rounded-full hover:scale-110 transition-transform text-xs font-mono" title="Access Sudo Mode">
+                    _sudo
+                </button>
+                <button id="darkModeToggle" class="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors">
+                    <i class="fas fa-sun text-yellow-400 hidden dark:block"></i>
+                    <i class="fas fa-moon text-slate-600 block dark:hidden"></i>
+                </button>
+                <button onclick="window.toggleLanguage()" id="langBtn" class="bg-slate-900 text-white px-5 py-2 rounded-full font-bold text-[10px] uppercase tracking-widest hover:scale-105 transition-all shadow-lg active:scale-95">
+                    Switch to JP
+                </button>
+            </div>
+        </div>
+    </nav>
+    <main class="max-w-6xl mx-auto px-6">
+        <section id="home" class="min-h-screen flex items-center justify-center relative pt-20">
+            <div class="absolute top-1/4 -left-20 w-96 h-96 bg-galaxy/20 rounded-full blur-[120px] animate-pulse"></div>
+            <div class="absolute bottom-1/4 -right-20 w-96 h-96 bg-miku/10 rounded-full blur-[120px] animate-pulse"></div>
+        
+            <div class="container mx-auto px-6 relative z-10">
+                <div class="flex flex-col items-center text-center">
+                    
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900/5 border border-slate-900/10 mb-8 backdrop-blur-md">
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-matrix opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-matrix"></span>
+                        </span>
+                        <span class="text-[10px] font-black tracking-[0.2em] text-slate-700 uppercase font-mono" 
+                              data-en="System Status: Operational" 
+                              data-jp="システムステータス：正常稼働中">
+                            System Status: Operational
+                        </span>
+                    </div>
+        
+                    <h1 class="text-6xl md:text-8xl lg:text-9xl font-black text-slate-900 leading-none tracking-tighter mb-8">
+                        <span data-en="STAY" data-jp="常に">STAY</span> <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-galaxy via-miku to-galaxy bg-[length:200%_auto] animate-gradient"
+                              data-en="CONNECTED." 
+                              data-jp="繋がっている。">
+                            CONNECTED.
+                        </span>
+                    </h1>
+        
+                    <div class="max-w-2xl">
+                        <p class="text-lg md:text-xl text-slate-600 font-medium leading-relaxed"
+                           data-en="I am Arief Rahmansyah, a hybrid developer specializing in High-Contrast UI and System Security. From hardening kernel parameters to crafting fluid digital experiences."
+                           data-jp="六郎隆行（アリフ・ラマンシャー）です。ハイコントラストUIとシステムセキュリティを専門とするハイブリッド開発者。カーネルパラメータの堅牢化から、流動的なデジタル体験の構築まで。">
+                            I am Arief Rahmansyah, a hybrid developer specializing in High-Contrast UI and System Security. From hardening kernel parameters to crafting fluid digital experiences.
+                        </p>
+                    </div>
+        
+                    <div class="relative mt-10 group">
+                        <div class="absolute -inset-1 bg-gradient-to-r from-galaxy to-miku rounded-full blur opacity-40 group-hover:opacity-75 transition duration-1000 group-hover:duration-200"></div>
+                        
+                        <div class="relative w-32 h-32 md:w-40 md:h-40 rounded-full border-4 border-white overflow-hidden shadow-2xl">
+                            <img src="/WhatsApp Image 2026-05-07 at 16.48.31.jpeg" 
+                                 alt="Arief Rahmansyah" 
+                                 class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                                 style="object-position: top;"
+                                 onerror="this.src='https://placehold.co/400x400/3b82f6/ffffff?text=Arief'">
+                        </div>
+                        
+                        <div class="absolute bottom-2 right-2 w-6 h-6 bg-matrix rounded-full border-4 border-white animate-pulse"></div>
+                    </div>
+        
+                    <div class="flex flex-wrap justify-center gap-6 mt-12 opacity-40 grayscale hover:grayscale-0 transition-all duration-700">
+                        <i class="fab fa-linux text-3xl hover:text-slate-900 transition-colors"></i>
+                        <i class="fab fa-android text-3xl hover:text-miku transition-colors"></i>
+                        <i class="fab fa-react text-3xl hover:text-galaxy transition-colors"></i>
+                        <i class="fab fa-js text-3xl hover:text-yellow-500 transition-colors"></i>
+                        <i class="fab fa-python text-3xl hover:text-blue-500 transition-colors"></i>
+                        <i class="fab fa-docker text-3xl hover:text-blue-400 transition-colors"></i>
+                    </div>
+                     <br>
+                    <div class="flex flex-row justify-center items-center gap-6 mt-16 w-full">
+                       <a href="#projects" 
+                          class="flex-1 max-w-[220px] py-4 rounded-full font-bold text-sm tracking-wider text-center transition-all duration-300 bg-slate-900 text-white shadow-xl shadow-slate-900/20 hover:scale-105 active:scale-95 border border-slate-800"
+               data-en="View Repositories"
+                          data-jp="リポジトリを見る">
+                             View Repositories
+                       </a>
+        
+                    <a href="#about" 
+                          class="flex-1 max-w-[220px] py-4 rounded-full font-bold text-sm tracking-wider text-center transition-all duration-300 bg-white/80 backdrop-blur-md text-slate-900 shadow-lg hover:bg-white hover:scale-105 active:scale-95 border border-slate-200"
+                          data-en="The Journey"
+                          data-jp="私の歩み">
+                            The Journey
+                    </a>
+                </div>
+            </div>
+        
+            <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
+                <span class="text-[10px] font-black uppercase tracking-[0.3em] text-slate-400" data-en="Scroll" data-jp="スクロール">Scroll</span>
+                <div class="w-[1px] h-12 bg-gradient-to-b from-slate-400 to-transparent"></div>
+            </div>
+        </section>        <section class="py-24 flex flex-col gap-12 overflow-hidden">
+            <div class="flex animate-scroll whitespace-nowrap marquee-container">
+                <div class="marquee-row">
+                    <span class="marquee-item" style="color: #E34F26;"><i class="fab fa-html5"></i> HTML5</span>
+                    <span class="marquee-item" style="color: #1572B6;"><i class="fab fa-css3-alt"></i> CSS3</span>
+                    <span class="marquee-item" style="color: #F7DF1E;"><i class="fab fa-js"></i> JAVASCRIPT</span>
+                    <span class="marquee-item" style="color: #61DAFB;"><i class="fab fa-react"></i> REACT.JS</span>
+                    <span class="marquee-item" style="color: #06B6D4;"><i class="fas fa-wind"></i> TAILWIND</span>
+                    <span class="marquee-item" style="color: #41B883;"><i class="fab fa-vuejs"></i> VUE.JS</span>
+                    <span class="marquee-item" style="color: #DD0031;"><i class="fab fa-angular"></i> ANGULAR</span>
+                    <span class="marquee-item" style="color: #f9ed09;"><i class="fas fa-n"></i> NEXT.JS</span>
+                </div>
+                <div class="marquee-row">
+                    <span class="marquee-item" style="color: #E34F26;"><i class="fab fa-html5"></i> HTML5</span>
+                    <span class="marquee-item" style="color: #1572B6;"><i class="fab fa-css3-alt"></i> CSS3</span>
+                    <span class="marquee-item" style="color: #F7DF1E;"><i class="fab fa-js"></i> JAVASCRIPT</span>
+                    <span class="marquee-item" style="color: #61DAFB;"><i class="fab fa-react"></i> REACT.JS</span>
+                    <span class="marquee-item" style="color: #06B6D4;"><i class="fas fa-wind"></i> TAILWIND</span>
+                    <span class="marquee-item" style="color: #41B883;"><i class="fab fa-vuejs"></i> VUE.JS</span>
+                    <span class="marquee-item" style="color: #DD0031;"><i class="fab fa-angular"></i> ANGULAR</span>
+                    <span class="marquee-item" style="color: #f9ed09;"><i class="fas fa-n"></i> NEXT.JS</span>
+                </div>
+            </div>
+        
+            <div class="flex animate-scroll-reverse whitespace-nowrap opacity-40 marquee-container">
+                <div class="marquee-row">
+                    <span class="marquee-item" style="color: #777BB4;"><i class="fab fa-php"></i> PHP 4.0</span>
+                    <span class="marquee-item" style="color: #0769AD;"><i class="fas fa-code"></i> JQUERY</span>
+                    <span class="marquee-item" style="color: #0078D7;"><i class="fab fa-windows"></i> ASP.NET</span>
+                    <span class="marquee-item" style="color: #B22222;"><i class="fas fa-terminal"></i> COBOL</span>
+                    <span class="marquee-item" style="color: #316192;"><i class="fas fa-microchip"></i> PASCAL</span>
+                    <span class="marquee-item" style="color: #888888;"><i class="fas fa-file-code"></i> FLASH</span>
+                    <span class="marquee-item" style="color: #E34F26;"><i class="fas fa-file-contract"></i> XHTML</span>
+                </div>
+                <div class="marquee-row">
+                    <span class="marquee-item" style="color: #777BB4;"><i class="fab fa-php"></i> PHP 4.0</span>
+                    <span class="marquee-item" style="color: #0769AD;"><i class="fas fa-code"></i> JQUERY</span>
+                    <span class="marquee-item" style="color: #0078D7;"><i class="fab fa-windows"></i> ASP.NET</span>
+                    <span class="marquee-item" style="color: #B22222;"><i class="fas fa-terminal"></i> COBOL</span>
+                    <span class="marquee-item" style="color: #316192;"><i class="fas fa-microchip"></i> PASCAL</span>
+                    <span class="marquee-item" style="color: #888888;"><i class="fas fa-file-code"></i> FLASH</span>
+                    <span class="marquee-item" style="color: #E34F26;"><i class="fas fa-file-contract"></i> XHTML</span>
+                </div>
+            </div>
+        
+            <div class="flex animate-scroll whitespace-nowrap py-4 marquee-container">
+                <div class="marquee-row">
+                    <span class="marquee-item" style="color: #557C94;"><i class="fab fa-linux"></i> KALI LINUX</span>
+                    <span class="marquee-item" style="color: #FF4F00;"><div class="icon-wrap"><i class="fas fa-bomb"></i></div> METASPLOIT</span>
+                    <span class="marquee-item" style="color: #2DB9F0;"><i class="fas fa-network-wired"></i> NMAP</span>
+                    <span class="marquee-item" style="color: #1679A7;"><i class="fas fa-shield-virus"></i> WIRESHARK</span>
+                    <span class="marquee-item" style="color: #FF6633;"><div class="icon-wrap"><i class="fas fa-ghost"></i></div> BURP SUITE</span>
+                    <span class="marquee-item" style="color: #EDD02F;"><div class="icon-wrap"><i class="fas fa-database"></i></div> SQLMAP</span>
+                    <span class="marquee-item" style="color: #32CD32;"><div class="icon-wrap"><i class="fas fa-skull-crossbones"></i></div> HYDRA</span>
+                </div>
+                <div class="marquee-row">
+                    <span class="marquee-item" style="color: #557C94;"><i class="fab fa-linux"></i> KALI LINUX</span>
+                    <span class="marquee-item" style="color: #FF4F00;"><i class="fas fa-bomb"></i> METASPLOIT</span>
+                    <span class="marquee-item" style="color: #2DB9F0;"><i class="fas fa-network-wired"></i> NMAP</span>
+                    <span class="marquee-item" style="color: #1679A7;"><i class="fas fa-shield-virus"></i> WIRESHARK</span>
+                    <span class="marquee-item" style="color: #FF6633;"><i class="fas fa-ghost"></i> BURP SUITE</span>
+                    <span class="marquee-item" style="color: #EDD02F;"><i class="fas fa-database"></i> SQLMAP</span>
+                    <span class="marquee-item" style="color: #32CD32;"><i class="fas fa-skull-crossbones"></i> HYDRA</span>
+                </div>
+            </div>
+        
+            <div class="flex animate-scroll-reverse whitespace-nowrap marquee-container">
+                <div class="marquee-row">
+                    <span class="marquee-item" style="color: #2496ED;"><i class="fab fa-docker"></i> DOCKER</span>
+                    <span class="marquee-item" style="color: #326CE5;"><i class="fas fa-dharmachakra"></i> KUBERNETES</span>
+                    <span class="marquee-item" style="color: #FF9900;"><i class="fab fa-aws"></i> AWS</span>
+                    <span class="marquee-item" style="color: #3776AB;"><i class="fab fa-python"></i> PYTHON</span>
+                    <span class="marquee-item" style="color: #DEA584;"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14.056 3.99c-.168 0-.332.006-.497.018l-.547-1.464a.434.434 0 0 0-.58-.236l-.377.165a.433.433 0 0 0-.236.58l.512 1.365a6.452 6.452 0 0 0-1.332.617l-.993-1.076a.433.433 0 0 0-.618-.016l-.288.268a.434.434 0 0 0-.016.618l.942 1.021a6.46 6.46 0 0 0-1 .922l-1.31-.663a.434.434 0 0 0-.573.18l-.19.34a.434.434 0 0 0 .181.573l1.242.628a6.435 6.435 0 0 0-.61 1.334L6.15 8.94a.434.434 0 0 0-.235.58l.165.377a.434.434 0 0 0 .58.236l1.365-.512c.16.48.37.93.616 1.332l-1.076.993a.433.433 0 0 0-.016.618l.268.288a.433.433 0 0 0 .618.016l1.021-.942a6.46 6.46 0 0 0 .922 1l-.663 1.31a.433.433 0 0 0 .18.573l.34.19a.434.434 0 0 0 .573-.181l.628-1.242a6.435 6.435 0 0 0 1.334.61l.216 1.436a.434.434 0 0 0 .58.235l.377-.165a.434.434 0 0 0 .236-.58l-.512-1.365a6.452 6.452 0 0 0 1.332-.616l.993 1.076a.434.434 0 0 0 .618.016l.288-.268a.434.434 0 0 0 .016-.618l-.942-1.021a6.46 6.46 0 0 0 1-.922l1.31.663a.433.433 0 0 0 .573-.18l.19-.34a.434.434 0 0 0-.181-.573l-1.242-.628a6.435 6.435 0 0 0 .61-1.334l1.436-.216a.434.434 0 0 0 .235-.58l-.165-.377a.433.433 0 0 0-.58-.236l-1.365.512a6.452 6.452 0 0 0-.616-1.332l1.076-.993a.434.434 0 0 0 .016-.618l-.268-.288a.434.434 0 0 0-.618-.016l-1.021.942a6.46 6.46 0 0 0-.922-1l.663-1.31a.434.434 0 0 0-.18-.573l-.34-.19a.434.434 0 0 0-.573.181l-.628 1.242a6.435 6.435 0 0 0-1.334-.61l-.216-1.436a.434.434 0 0 0-.497-.333zm.05 3.395c1.87 0 3.385 1.515 3.385 3.385s-1.515 3.385-3.385 3.385-3.385-1.515-3.385-3.385 1.515-3.385 3.385-3.385z"/></svg> RUST</span>
+                    <span class="marquee-item" style="color: #00599C;"><i class="fas fa-c"></i> C++</span>
+                    <span class="marquee-item" style="color: #FCC624;"><i class="fab fa-linux"></i> LINUX KERNEL</span>
+                    <span class="marquee-item" style="color: #1af558;"><i class="fab fa-android"></i> ANDROID</span>
+                </div>
+                <div class="marquee-row">
+                    <span class="marquee-item" style="color: #2496ED;"><i class="fab fa-docker"></i> DOCKER</span>
+                    <span class="marquee-item" style="color: #326CE5;"><i class="fas fa-dharmachakra"></i> KUBERNETES</span>
+                    <span class="marquee-item" style="color: #FF9900;"><i class="fab fa-aws"></i> AWS</span>
+                    <span class="marquee-item" style="color: #3776AB;"><i class="fab fa-python"></i> PYTHON</span>
+                    <span class="marquee-item" style="color: #DEA584;"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14.056 3.99c-.168 0-.332.006-.497.018l-.547-1.464a.434.434 0 0 0-.58-.236l-.377.165a.433.433 0 0 0-.236.58l.512 1.365a6.452 6.452 0 0 0-1.332.617l-.993-1.076a.433.433 0 0 0-.618-.016l-.288.268a.434.434 0 0 0-.016.618l.942 1.021a6.46 6.46 0 0 0-1 .922l-1.31-.663a.434.434 0 0 0-.573.18l-.19.34a.434.434 0 0 0 .181.573l1.242.628a6.435 6.435 0 0 0-.61 1.334L6.15 8.94a.434.434 0 0 0-.235.58l.165.377a.434.434 0 0 0 .58.236l1.365-.512c.16.48.37.93.616 1.332l-1.076.993a.433.433 0 0 0-.016.618l.268.288a.433.433 0 0 0 .618.016l1.021-.942a6.46 6.46 0 0 0 .922 1l-.663 1.31a.433.433 0 0 0 .18.573l.34.19a.434.434 0 0 0 .573-.181l.628-1.242a6.435 6.435 0 0 0 1.334.61l.216 1.436a.434.434 0 0 0 .58.235l.377-.165a.434.434 0 0 0 .236-.58l-.512-1.365a6.452 6.452 0 0 0 1.332-.616l.993 1.076a.434.434 0 0 0 .618.016l.288-.268a.434.434 0 0 0 .016-.618l-.942-1.021a6.46 6.46 0 0 0 1-.922l1.31.663a.433.433 0 0 0 .573-.18l.19-.34a.434.434 0 0 0-.181-.573l-1.242-.628a6.435 6.435 0 0 0 .61-1.334l1.436-.216a.434.434 0 0 0 .235-.58l-.165-.377a.433.433 0 0 0-.58-.236l-1.365.512a6.452 6.452 0 0 0-.616-1.332l1.076-.993a.434.434 0 0 0 .016-.618l-.268-.288a.434.434 0 0 0-.618-.016l-1.021.942a6.46 6.46 0 0 0-.922-1l.663-1.31a.434.434 0 0 0-.18-.573l-.34-.19a.434.434 0 0 0-.573.181l-.628 1.242a6.435 6.435 0 0 0-1.334-.61l-.216-1.436a.434.434 0 0 0-.497-.333zm.05 3.395c1.87 0 3.385 1.515 3.385 3.385s-1.515 3.385-3.385 3.385-3.385-1.515-3.385-3.385 1.515-3.385 3.385-3.385z"/></svg> RUST</span>
+                    <span class="marquee-item" style="color: #00599C;"><i class="fas fa-c"></i> C++</span>
+                    <span class="marquee-item" style="color: #FCC624;"><i class="fab fa-linux"></i> LINUX KERNEL</span>
+                    <span class="marquee-item" style="color: #1af558;"><i class="fab fa-android"></i> ANDROID</span>
+                </div>
+            </div>
+        </section>        <section id="projects" class="py-24">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-black text-slate-900 tracking-tighter glitch" data-en="Project Repositories" data-jp="プロジェクトリポジトリ">Project Repositories</h2>
+                <p class="text-slate-500 font-medium" data-en="Vulnerability assessments, custom environments, and core engines." data-jp="脆弱性評価、カスタム環境、およびコアエンジン。">Vulnerability assessments, custom environments, and core engines.</p>
+            </div>
+        
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                
+                <div class="tilt-card group relative glass-card p-8 rounded-[3rem] overflow-hidden cursor-pointer shadow-lg hover:shadow-2xl border-galaxy/20">
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="w-14 h-14 rounded-2xl bg-galaxy/10 flex items-center justify-center text-galaxy text-2xl">
+                            <i class="fas fa-microchip"></i>
+                        </div>
+                        <span class="text-[10px] font-black font-mono text-galaxy bg-galaxy/10 px-3 py-1 rounded-full uppercase tracking-widest">STABLE_BUILD v4.2</span>
+                    </div>
+                    
+                    <h3 class="text-2xl font-black mb-3 text-slate-800">Sixth OS: Hardened Environment</h3>
+                    <p class="text-sm text-slate-500 font-medium mb-6 leading-relaxed">A specialized OS configuration based on Ghost Spectre and Kali Linux. Stripped of all native telemetry, hardened kernel parameters, and optimized for low-latency penetration testing.</p>
+                    
+                    <div class="flex flex-wrap gap-2 mb-8">
+                        <span class="px-3 py-1 bg-slate-100 text-[10px] font-bold text-slate-600 rounded-md">Bash</span>
+                        <span class="px-3 py-1 bg-slate-100 text-[10px] font-bold text-slate-600 rounded-md">Kernel_Mod</span>
+                        <span class="px-3 py-1 bg-slate-100 text-[10px] font-bold text-slate-600 rounded-md">PowerShell</span>
+                    </div>
+        
+                    <div class="flex items-center justify-between">
+                        <div class="flex -space-x-2">
+                            <div class="w-8 h-8 rounded-full bg-galaxy flex items-center justify-center text-white text-[10px] border-2 border-white"><i class="fab fa-linux"></i></div>
+                            <div class="w-8 h-8 rounded-full bg-miku flex items-center justify-center text-white text-[10px] border-2 border-white"><i class="fab fa-windows"></i></div>
+                        </div>
+                        <a href="https://github.com/21xthSerenade" target="_blank" class="text-slate-400 hover:text-galaxy transition-colors"><i class="fab fa-github text-xl"></i></a>
+                    </div>
+                </div>
+        
+                <div class="tilt-card group relative glass-card p-8 rounded-[3rem] overflow-hidden cursor-pointer shadow-lg hover:shadow-2xl border-miku/20">
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="w-14 h-14 rounded-2xl bg-miku/10 flex items-center justify-center text-miku text-2xl">
+                            <i class="fab fa-android"></i>
+                        </div>
+                        <span class="text-[10px] font-black font-mono text-miku bg-miku/10 px-3 py-1 rounded-full uppercase tracking-widest">SYNC_COMPLETE</span>
+                    </div>
+                    
+                    <h3 class="text-2xl font-black mb-3 text-slate-800">AOSP Cloud-Compiler Pipeline</h3>
+                    <p class="text-sm text-slate-500 font-medium mb-6 leading-relaxed">Automated compilation pipeline for LineageOS and PixelOS using Crave.io. Features automated tree syncing, patch application, and remote uploading to release servers.</p>
+                    
+                    <div class="flex flex-wrap gap-2 mb-8">
+                        <span class="px-3 py-1 bg-slate-100 text-[10px] font-bold text-slate-600 rounded-md">Python</span>
+                        <span class="px-3 py-1 bg-slate-100 text-[10px] font-bold text-slate-600 rounded-md">Docker</span>
+                        <span class="px-3 py-1 bg-slate-100 text-[10px] font-bold text-slate-600 rounded-md">CraveAPI</span>
+                    </div>
+        
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2 text-[10px] font-black text-miku uppercase tracking-widest">
+                            <span class="w-2 h-2 rounded-full bg-miku animate-ping"></span>
+                            Live Build
+                        </div>
+                        <a href="https://github.com/21xthSerenade" target="_blank" class="text-slate-400 hover:text-miku transition-colors"><i class="fab fa-github text-xl"></i></a>
+                    </div>
+                </div>
+        
+                <div class="tilt-card group relative glass-card p-8 rounded-[3rem] overflow-hidden cursor-pointer shadow-lg hover:shadow-2xl border-slate-400/20">
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="w-14 h-14 rounded-2xl bg-slate-100 flex items-center justify-center text-slate-700 text-2xl">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <span class="text-[10px] font-black font-mono text-slate-500 bg-slate-100 px-3 py-1 rounded-full uppercase tracking-widest">AUDIT_REPORT_v1</span>
+                    </div>
+                    
+                    <h3 class="text-2xl font-black mb-3 text-slate-800">Community SecAudit</h3>
+                    <p class="text-sm text-slate-500 font-medium mb-6 leading-relaxed">Comprehensive security assessment of a community platform. Identified and mitigated XSS vulnerabilities and implemented JWT session hardening protocols.</p>
+                    
+                    <div class="flex flex-wrap gap-2 mb-8">
+                        <span class="px-3 py-1 bg-slate-100 text-[10px] font-bold text-slate-600 rounded-md">Node.js</span>
+                        <span class="px-3 py-1 bg-slate-100 text-[10px] font-bold text-slate-600 rounded-md">JWT</span>
+                        <span class="px-3 py-1 bg-slate-100 text-[10px] font-bold text-slate-600 rounded-md">BurpSuite</span>
+                    </div>
+        
+                    <div class="flex items-center justify-between">
+                        <div class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Threat Level: Low (Patched)</div>
+                        <a href="https://github.com/21xthSerenade" target="_blank" class="text-slate-400 hover:text-slate-900 transition-colors"><i class="fab fa-github text-xl"></i></a>
+                    </div>
+                </div>
+        
+                <div class="tilt-card group relative glass-card p-8 rounded-[3rem] overflow-hidden cursor-pointer shadow-lg hover:shadow-2xl border-miku/20">
+                    <div class="flex justify-between items-start mb-6">
+                        <div class="w-14 h-14 rounded-2xl bg-miku/10 flex items-center justify-center text-miku text-2xl">
+                            <i class="fas fa-paint-brush"></i>
+                        </div>
+                        <span class="text-[10px] font-black font-mono text-miku bg-miku/10 px-3 py-1 rounded-full uppercase tracking-widest">STORYBOOK_READY</span>
+                    </div>
+                    
+                    <h3 class="text-2xl font-black mb-3 text-slate-800">Galaxy UI Engine</h3>
+                    <p class="text-sm text-slate-500 font-medium mb-6 leading-relaxed">A high-performance UI library built with Tailwind CSS and Framer Motion. Focused on "Galaxy" aesthetics: glassmorphism, fluid animations, and high contrast hacker-themes.</p>
+                    
+                    <div class="flex flex-wrap gap-2 mb-8">
+                        <span class="px-3 py-1 bg-slate-100 text-[10px] font-bold text-slate-600 rounded-md">Vite</span>
+                        <span class="px-3 py-1 bg-slate-100 text-[10px] font-bold text-slate-600 rounded-md">Tailwind</span>
+                        <span class="px-3 py-1 bg-slate-100 text-[10px] font-bold text-slate-600 rounded-md">Framer</span>
+                    </div>
+        
+                    <div class="flex items-center justify-between">
+                        <div class="text-[10px] font-black text-miku uppercase tracking-widest">Components: 42+</div>
+                        <a href="https://github.com/21xthSerenade" target="_blank" class="text-slate-400 hover:text-miku transition-colors"><i class="fab fa-github text-xl"></i></a>
+                    </div>
+                </div>
+        
+            </div>
+        </section>        <section id="lab" class="py-32 relative">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-black text-slate-900 tracking-tighter mb-4 glitch" data-en="The Lab" data-jp="研究所">The Labs</h2>
+                <p class="text-slate-500 font-medium" data-en="Classified projects currently in development." data-jp="現在開発中の極秘プロジェクト。">Classified projects currently in development.</p>
+            </div>
+        
+            <div class="max-w-5xl mx-auto space-y-12">
+        
+                <div class="glass-card rounded-[3rem] p-8 md:p-12 border-miku/30 relative overflow-hidden shadow-xl group transition-all duration-500 hover:-translate-y-2">
+                    <div class="absolute -inset-4 bg-gradient-to-r from-miku/10 to-galaxy/10 opacity-0 group-hover:opacity-100 transition-opacity duration-700 blur-2xl z-0"></div>
+                    
+                    <div class="relative z-10 flex flex-col md:flex-row gap-10 items-center">
+                        <div class="flex-1 w-full order-2 md:order-1">
+                            <div class="flex items-center gap-3 mb-6">
+                                <span class="bg-galaxy text-white px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest animate-pulse shadow-[0_0_10px_rgba(59,130,246,0.5)]">WIP</span>
+                                <span class="text-xs font-mono text-slate-500 font-bold">STATUS: COMPILING_MODULES...</span>
+                            </div>
+                            
+                            <h3 class="text-3xl font-black mb-4 text-slate-800" data-en="Nihongo Core: N5 to N1" data-jp="日本語コア：N5〜N1">Nihongo Core: N5 to N1</h3>
+                            <p class="text-slate-600 mb-8 leading-relaxed font-medium" data-en="A comprehensive Japanese language learning platform designed to take learners from absolute beginner (N5) to advanced mastery (N1). Built with dynamic progression logic." data-jp="初心者（N5）から上級者（N1）まで学べる包括的な日本語学習プラットフォーム。動的な進行ロジックで構築されています。">
+                                A comprehensive Japanese language learning platform designed to take learners from absolute beginner (N5) to advanced mastery (N1). Built with dynamic progression logic.
+                            </p>
+                            
+                            <div class="w-full bg-slate-200/50 rounded-full h-3 mb-3 overflow-hidden shadow-inner">
+                                <div class="bg-gradient-to-r from-galaxy to-miku h-full rounded-full relative" style="width: 35%">
+                                    <div class="absolute inset-0 bg-white/20 animate-pulse"></div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between text-[10px] font-black text-slate-400 font-mono tracking-widest uppercase">
+                                <span>Initiate</span>
+                                <span class="text-miku animate-pulse">Building_DB: 35%</span>
+                                <span>Launch</span>
+                            </div>
+                        </div>
+                        
+                        <div class="w-full md:w-[35%] aspect-video md:aspect-square bg-slate-900 rounded-3xl border border-slate-700 p-5 flex flex-col font-mono text-xs text-matrix shadow-2xl transform rotate-1 group-hover:rotate-0 transition-transform duration-300 order-1 md:order-2">
+                            <div class="border-b border-matrix/30 pb-3 mb-3 flex justify-between items-center">
+                                <span class="opacity-80">db_compiler.log</span>
+                                <i class="fas fa-cog fa-spin opacity-50"></i>
+                            </div>
+                            <div class="flex-1 overflow-hidden opacity-70 flex flex-col justify-end space-y-2">
+                                <p>> Loading Kanji sets...</p>
+                                <p>> Parsing JLPT N5 vocab...</p>
+                                <p>> Initializing UI components...</p>
+                                <p>> Building SRS algorithm...</p>
+                                <p class="animate-pulse">> Waiting for dev input<span class="text-white">_</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        
+                <div class="glass-card rounded-[3rem] p-8 md:p-12 border-red-500/30 relative overflow-hidden shadow-xl group transition-all duration-500 hover:-translate-y-2">
+                    <div class="absolute -inset-4 bg-gradient-to-r from-red-500/10 to-orange-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-700 blur-2xl z-0"></div>
+                    
+                    <div class="relative z-10 flex flex-col md:flex-row gap-10 items-center">
+                        <div class="w-full md:w-[35%] aspect-video md:aspect-square bg-black rounded-3xl border border-red-900 p-5 flex flex-col font-mono text-xs text-red-500 shadow-2xl transform -rotate-1 group-hover:rotate-0 transition-transform duration-300">
+                            <div class="border-b border-red-900/50 pb-3 mb-3 flex justify-between items-center">
+                                <span class="opacity-80">phantom_spider.py</span>
+                                <i class="fas fa-satellite-dish animate-pulse opacity-80"></i>
+                            </div>
+                            <div class="flex-1 overflow-hidden opacity-80 flex flex-col justify-end space-y-2">
+                                <p class="text-slate-400">> Targeting subnet 192.168.x.x</p>
+                                <p>> Bypassing rate limits...</p>
+                                <p>> Scraping metadata...</p>
+                                <p>> Extracting EXIF data... [SUCCESS]</p>
+                                <p class="animate-pulse">> Mapping relational nodes<span class="text-white">_</span></p>
+                            </div>
+                        </div>
+        
+                        <div class="flex-1 w-full">
+                            <div class="flex items-center gap-3 mb-6">
+                                <span class="bg-red-600 text-white px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest animate-pulse shadow-[0_0_10px_rgba(220,38,38,0.6)]">WIP</span>
+                                <span class="text-xs font-mono text-slate-500 font-bold">STATUS: DATA_MINING...</span>
+                            </div>
+                            
+                            <h3 class="text-3xl font-black mb-4 text-slate-800" data-en="Phantom Node: OSINT Engine" data-jp="ファントムノード：OSINTエンジン">Phantom Node: OSINT Engine</h3>
+                            <p class="text-slate-600 mb-8 leading-relaxed font-medium" data-en="An automated, asynchronous Open-Source Intelligence (OSINT) aggregator. Designed to map digital footprints, scrape metadata from public nodes, and profile potential attack surfaces with high efficiency." data-jp="自動化された非同期のオープンソース・インテリジェンス（OSINT）アグリゲーター。デジタルフットプリントをマッピングし、潜在的な攻撃対象領域をプロファイリングします。">
+                                An automated, asynchronous Open-Source Intelligence (OSINT) aggregator. Designed to map digital footprints, scrape metadata from public nodes, and profile potential attack surfaces with high efficiency.
+                            </p>
+                            
+                            <div class="w-full bg-slate-200/50 rounded-full h-3 mb-3 overflow-hidden shadow-inner">
+                                <div class="bg-gradient-to-r from-orange-500 to-red-600 h-full rounded-full relative" style="width: 65%">
+                                    <div class="absolute inset-0 bg-white/20 animate-pulse"></div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between text-[10px] font-black text-slate-400 font-mono tracking-widest uppercase">
+                                <span>Initiate</span>
+                                <span class="text-red-500 animate-pulse">Aggregating: 65%</span>
+                                <span>Launch</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        
+                <div class="glass-card rounded-[3rem] p-8 md:p-12 border-matrix/30 relative overflow-hidden shadow-xl group transition-all duration-500 hover:-translate-y-2">
+                    <div class="absolute -inset-4 bg-gradient-to-r from-matrix/10 to-slate-900/10 opacity-0 group-hover:opacity-100 transition-opacity duration-700 blur-2xl z-0"></div>
+                    
+                    <div class="relative z-10 flex flex-col md:flex-row gap-10 items-center">
+                        <div class="flex-1 w-full order-2 md:order-1">
+                            <div class="flex items-center gap-3 mb-6">
+                                <span class="bg-slate-800 text-matrix px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest animate-pulse shadow-[0_0_10px_rgba(0,255,65,0.3)]">WIP</span>
+                                <span class="text-xs font-mono text-slate-500 font-bold">STATUS: CONFIGURING_FIREWALL...</span>
+                            </div>
+                            
+                            <h3 class="text-3xl font-black mb-4 text-slate-800" data-en="Project Aegis: Zero-Trust Homelab" data-jp="プロジェクト・イージス：ゼロトラスト・ホームラボ">Project Aegis: Zero-Trust Homelab</h3>
+                            <p class="text-slate-600 mb-8 leading-relaxed font-medium" data-en="Enterprise-grade self-hosted infrastructure. Implementing strict VLAN segregation, encrypted WireGuard tunnels, and custom iptables rules to create a secure, air-gapped environment for penetration testing." data-jp="エンタープライズクラスのセルフホストインフラ。厳格なVLAN分離、暗号化されたWireGuardトンネル、カスタムiptablesルールを実装し、安全な環境を構築します。">
+                                Enterprise-grade self-hosted infrastructure. Implementing strict VLAN segregation, encrypted WireGuard tunnels, and custom iptables rules to create a secure, air-gapped environment for penetration testing.
+                            </p>
+                            
+                            <div class="w-full bg-slate-200/50 rounded-full h-3 mb-3 overflow-hidden shadow-inner">
+                                <div class="bg-gradient-to-r from-slate-700 to-matrix h-full rounded-full relative" style="width: 85%">
+                                    <div class="absolute inset-0 bg-white/20 animate-pulse"></div>
+                                </div>
+                            </div>
+                            <div class="flex justify-between text-[10px] font-black text-slate-400 font-mono tracking-widest uppercase">
+                                <span>Initiate</span>
+                                <span class="text-matrix-dark animate-pulse">Securing_Net: 85%</span>
+                                <span>Launch</span>
+                            </div>
+                        </div>
+                        
+                        <div class="w-full md:w-[35%] aspect-video md:aspect-square bg-slate-900 rounded-3xl border border-slate-700 p-5 flex flex-col font-mono text-xs text-matrix shadow-2xl transform rotate-1 group-hover:rotate-0 transition-transform duration-300 order-1 md:order-2">
+                            <div class="border-b border-matrix/30 pb-3 mb-3 flex justify-between items-center">
+                                <span class="opacity-80">router_syslog.sh</span>
+                                <i class="fas fa-network-wired opacity-50"></i>
+                            </div>
+                            <div class="flex-1 overflow-hidden opacity-70 flex flex-col justify-end space-y-2">
+                                <p>> Establishing WireGuard tunnel...</p>
+                                <p>> Dropping unauthorized packets...</p>
+                                <p>> Segregating VLAN 30 (Guest)...</p>
+                                <p>> Applying deep packet inspection...</p>
+                                <p class="animate-pulse">> Network secured. Monitoring traffic<span class="text-white">_</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        
+            </div>
+        </section>        <section id="logs" class="py-24">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-black text-slate-900 tracking-tighter glitch" data-en="System Logs" data-jp="システムログ">System Logs</h2>
+                <p class="text-slate-500 font-medium" data-en="Field notes, system architectures, and security write-ups." data-jp="現場の記録、システムアーキテクチャ、セキュリティ。">Field notes, system architectures, and security write-ups.</p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto space-y-4">
+                
+                <div class="glass-card rounded-2xl overflow-hidden border-l-4 border-l-galaxy transition-all duration-300 hover:shadow-lg">
+                    <button class="log-btn w-full px-6 py-5 flex justify-between items-center bg-white/5 hover:bg-white/20 transition-colors text-left group">
+                        <span class="font-bold log-title text-lg group-hover:text-galaxy transition-colors">NET_LOG_01: Yamaha NVR510 Diagnostic & Firmware Recovery</span>
+                        <i class="fas fa-chevron-down text-galaxy transition-transform duration-300 transform"></i>
+                    </button>
+                    <div class="log-content hidden px-6 py-4 border-t border-white/20 text-slate-600 bg-white/10">
+                        <p class="mb-3 leading-relaxed">Documenting the reverse-engineering of fatal error codes on a Yamaha NVR510 enterprise router. Utilized a Kali Linux environment to intercept network packets, bypass the locked management interface, and force-flash a stable recovery firmware to restore routing capabilities.</p>
+                        <div class="flex gap-2">
+                            <span class="text-[10px] font-mono bg-slate-200 text-slate-600 px-2 py-1 rounded">[Networking]</span>
+                            <span class="text-[10px] font-mono bg-slate-200 text-slate-600 px-2 py-1 rounded">[Kali_Linux]</span>
+                            <span class="text-[10px] font-mono bg-slate-200 text-slate-600 px-2 py-1 rounded">[Hardware_Hacking]</span>
+                        </div>
+                    </div>
+                </div>
+        
+                <div class="glass-card rounded-2xl overflow-hidden border-l-4 border-l-miku transition-all duration-300 hover:shadow-lg">
+                    <button class="log-btn w-full px-6 py-5 flex justify-between items-center bg-white/5 hover:bg-white/20 transition-colors text-left group">
+                        <span class="font-bold log-title text-lg group-hover:text-miku transition-colors">SYS_LOG_02: Cloud-Native AOSP Compilation via Crave.io</span>
+                        <i class="fas fa-chevron-down text-miku transition-transform duration-300 transform"></i>
+                    </button>
+                    <div class="log-content hidden px-6 py-4 border-t border-white/20 text-slate-600 bg-white/10">
+                        <p class="mb-3 leading-relaxed">Establishing a highly optimized, automated build pipeline for custom Android ROMs including LineageOS and PixelOS, alongside TWRP recovery images. Leveraged Crave.io's cloud infrastructure to drastically reduce source tree compilation times while maintaining a strict, debloated system architecture.</p>
+                        <div class="flex gap-2">
+                            <span class="text-[10px] font-mono bg-slate-200 text-slate-600 px-2 py-1 rounded">[AOSP]</span>
+                            <span class="text-[10px] font-mono bg-slate-200 text-slate-600 px-2 py-1 rounded">[Crave.io]</span>
+                            <span class="text-[10px] font-mono bg-slate-200 text-slate-600 px-2 py-1 rounded">[Custom_ROM]</span>
+                        </div>
+                    </div>
+                </div>
+        
+                <div class="glass-card rounded-2xl overflow-hidden border-l-4 border-l-slate-800 transition-all duration-300 hover:shadow-lg">
+                    <button class="log-btn w-full px-6 py-5 flex justify-between items-center bg-white/5 hover:bg-white/20 transition-colors text-left group">
+                        <span class="font-bold log-title text-lg group-hover:text-slate-900 transition-colors">OS_LOG_03: Ghost Spectre Telemetry Stripping & Environment Hardening</span>
+                        <i class="fas fa-chevron-down text-slate-800 transition-transform duration-300 transform"></i>
+                    </button>
+                    <div class="log-content hidden px-6 py-4 border-t border-white/20 text-slate-600 bg-white/10">
+                        <p class="mb-3 leading-relaxed">A deep dive into stripping native telemetry and bloatware from proprietary operating systems using Ghost Spectre configurations. Engineered a secure, low-latency dual-boot architecture combining a hardened Windows environment for specific workflows with Kali Linux for isolated penetration testing sandboxes.</p>
+                        <div class="flex gap-2">
+                            <span class="text-[10px] font-mono bg-slate-200 text-slate-600 px-2 py-1 rounded">[OS_Modding]</span>
+                            <span class="text-[10px] font-mono bg-slate-200 text-slate-600 px-2 py-1 rounded">[OPSEC]</span>
+                            <span class="text-[10px] font-mono bg-slate-200 text-slate-600 px-2 py-1 rounded">[Kali_Linux]</span>
+                        </div>
+                    </div>
+                </div>
+        
+                <div class="glass-card rounded-2xl overflow-hidden border-l-4 border-l-matrix transition-all duration-300 hover:shadow-lg">
+                    <button class="log-btn w-full px-6 py-5 flex justify-between items-center bg-white/5 hover:bg-white/20 transition-colors text-left group">
+                        <span class="font-bold log-title text-lg group-hover:text-matrix transition-colors">SEC_LOG_04: JWT Token Manipulation Assessment</span>
+                        <i class="fas fa-chevron-down text-matrix transition-transform duration-300 transform"></i>
+                    </button>
+                    <div class="log-content hidden px-6 py-4 border-t border-white/20 text-slate-600 bg-white/10">
+                        <p class="mb-3 leading-relaxed">A white-hat vulnerability assessment detailing how improperly signed JSON Web Tokens (JWT) and weak HS256 secrets can be exploited to achieve privilege escalation. The write-up outlines the theoretical forging of admin credentials and provides a robust patching strategy for backend authentication layers.</p>
+                        <div class="flex gap-2">
+                            <span class="text-[10px] font-mono bg-slate-200 text-slate-600 px-2 py-1 rounded">[Infosec]</span>
+                            <span class="text-[10px] font-mono bg-slate-200 text-slate-600 px-2 py-1 rounded">[Red_Team]</span>
+                            <span class="text-[10px] font-mono bg-slate-200 text-slate-600 px-2 py-1 rounded">[Web_Sec]</span>
+                        </div>
+                    </div>
+                </div>
+        
+            </div>
+        </section>        <section id="certificates" class="py-32">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-black text-slate-900 mb-4 tracking-tighter" data-en="Certifications" data-jp="認定証">Certifications</h2>
+                <div class="h-1 w-24 bg-gradient-to-r from-red-600 to-red-900 mx-auto rounded-full mb-4"></div>
+                <p class="text-slate-500 font-mono text-sm font-bold tracking-widest uppercase">EC-Council Authorized Professional</p>
+            </div>
+        
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <div class="glass-card rounded-[2rem] p-5 flex flex-col group hover:-translate-y-2 transition-all duration-500 hover:shadow-2xl hover:shadow-red-500/10 border-white/40">
+                    <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden bg-slate-100 border border-slate-200/50 mb-5 relative">
+                        <div class="absolute inset-0 bg-red-500/0 group-hover:bg-red-500/10 transition-colors duration-500 z-10 pointer-events-none"></div>
+                        <img src="/WhatsApp Image 2026-05-08 at 01.17.43 (2).jpeg" alt="Ethical Hacking Essentials" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="flex-1 flex flex-col">
+                        <span class="text-red-600 font-black text-xs uppercase tracking-widest mb-2">EC-Council</span>
+                        <h3 class="text-lg font-black text-slate-800 leading-tight mb-auto">Ethical Hacking Essentials (EHE)</h3>
+                        <div class="flex items-center gap-2 mt-4 pt-4 border-t border-slate-200/50">
+                            <i class="far fa-calendar-check text-slate-400"></i>
+                            <p class="text-xs text-slate-500 font-bold">12 Feb 2024</p>
+                        </div>
+                    </div>
+                </div>
+        
+                <div class="glass-card rounded-[2rem] p-5 flex flex-col group hover:-translate-y-2 transition-all duration-500 hover:shadow-2xl hover:shadow-red-500/10 border-white/40">
+                    <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden bg-slate-100 border border-slate-200/50 mb-5 relative">
+                        <div class="absolute inset-0 bg-red-500/0 group-hover:bg-red-500/10 transition-colors duration-500 z-10 pointer-events-none"></div>
+                        <img src="/WhatsApp Image 2026-05-08 at 01.17.44 (1).jpeg" alt="Digital Forensics Essentials" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="flex-1 flex flex-col">
+                        <span class="text-red-600 font-black text-xs uppercase tracking-widest mb-2">EC-Council</span>
+                        <h3 class="text-lg font-black text-slate-800 leading-tight mb-auto">Digital Forensics Essentials (DFE)</h3>
+                        <div class="flex items-center gap-2 mt-4 pt-4 border-t border-slate-200/50">
+                            <i class="far fa-calendar-check text-slate-400"></i>
+                            <p class="text-xs text-slate-500 font-bold">12 Feb 2024</p>
+                        </div>
+                    </div>
+                </div>
+        
+                <div class="glass-card rounded-[2rem] p-5 flex flex-col group hover:-translate-y-2 transition-all duration-500 hover:shadow-2xl hover:shadow-red-500/10 border-white/40">
+                    <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden bg-slate-100 border border-slate-200/50 mb-5 relative">
+                        <div class="absolute inset-0 bg-red-500/0 group-hover:bg-red-500/10 transition-colors duration-500 z-10 pointer-events-none"></div>
+                        <img src="/WhatsApp Image 2026-05-08 at 01.17.44.jpeg" alt="Network Defense Essentials" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="flex-1 flex flex-col">
+                        <span class="text-red-600 font-black text-xs uppercase tracking-widest mb-2">EC-Council</span>
+                        <h3 class="text-lg font-black text-slate-800 leading-tight mb-auto">Network Defense Essentials (NDE)</h3>
+                        <div class="flex items-center gap-2 mt-4 pt-4 border-t border-slate-200/50">
+                            <i class="far fa-calendar-check text-slate-400"></i>
+                            <p class="text-xs text-slate-500 font-bold">12 Feb 2024</p>
+                        </div>
+                    </div>
+                </div>
+        
+                <div class="glass-card rounded-[2rem] p-5 flex flex-col group hover:-translate-y-2 transition-all duration-500 hover:shadow-2xl border-white/40">
+                    <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden bg-slate-100 border border-slate-200/50 mb-5 relative">
+                        <div class="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/10 transition-colors duration-500 z-10 pointer-events-none"></div>
+                        <img src="/WhatsApp Image 2026-05-08 at 01.17.44 (2).jpeg" alt="Agile Product Management" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="flex-1 flex flex-col">
+                        <span class="text-slate-600 font-black text-xs uppercase tracking-widest mb-2">EC-Council</span>
+                        <h3 class="text-lg font-black text-slate-800 leading-tight mb-auto">Agile Product Management: A Concise Introduction</h3>
+                        <div class="flex items-center gap-2 mt-4 pt-4 border-t border-slate-200/50">
+                            <i class="far fa-calendar-check text-slate-400"></i>
+                            <p class="text-xs text-slate-500 font-bold">12 Feb 2024</p>
+                        </div>
+                    </div>
+                </div>
+        
+                <div class="glass-card rounded-[2rem] p-5 flex flex-col group hover:-translate-y-2 transition-all duration-500 hover:shadow-2xl border-white/40">
+                    <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden bg-slate-100 border border-slate-200/50 mb-5 relative">
+                        <div class="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/10 transition-colors duration-500 z-10 pointer-events-none"></div>
+                        <img src="/WhatsApp Image 2026-05-08 at 01.17.43 (1).jpeg" alt="Agile A Concise Introduction" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="flex-1 flex flex-col">
+                        <span class="text-slate-600 font-black text-xs uppercase tracking-widest mb-2">EC-Council</span>
+                        <h3 class="text-lg font-black text-slate-800 leading-tight mb-auto">Agile: A Concise Introduction</h3>
+                        <div class="flex items-center gap-2 mt-4 pt-4 border-t border-slate-200/50">
+                            <i class="far fa-calendar-check text-slate-400"></i>
+                            <p class="text-xs text-slate-500 font-bold">12 Feb 2024</p>
+                        </div>
+                    </div>
+                </div>
+        
+                <div class="glass-card rounded-[2rem] p-5 flex flex-col group hover:-translate-y-2 transition-all duration-500 hover:shadow-2xl border-white/40">
+                    <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden bg-slate-100 border border-slate-200/50 mb-5 relative">
+                        <div class="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/10 transition-colors duration-500 z-10 pointer-events-none"></div>
+                        <img src="/WhatsApp Image 2026-05-08 at 01.17.43.jpeg" alt="Introduction to Raspberry Pi" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="flex-1 flex flex-col">
+                        <span class="text-slate-600 font-black text-xs uppercase tracking-widest mb-2">EC-Council</span>
+                        <h3 class="text-lg font-black text-slate-800 leading-tight mb-auto">Introduction to Raspberry Pi</h3>
+                        <div class="flex items-center gap-2 mt-4 pt-4 border-t border-slate-200/50">
+                            <i class="far fa-calendar-check text-slate-400"></i>
+                            <p class="text-xs text-slate-500 font-bold">12 Feb 2024</p>
+                        </div>
+                    </div>
+                </div>
+        
+            </div>
+        </section>        <section id="about" class="py-32">
+            <div class="glass-card rounded-[4rem] p-10 md:p-16 border-white/50 relative overflow-hidden shadow-lg">
+                <div class="flex flex-col md:flex-row gap-20 items-start">
+                    <div class="flex-1 order-2 md:order-1">
+                        <div class="flex items-center gap-3 mb-4">
+                            <span class="bg-galaxy text-white px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wider shadow-lg">Alias: Sixth Serenade</span>
+                        </div>
+                        <h3 class="text-4xl font-black mb-6 text-slate-900" data-en="About Me" data-jp="私について">About Me</h3>
+                        <p class="text-lg text-slate-600 mb-12 leading-relaxed font-medium" data-en="I operate at the intersection of hardcore system modding and human-centric design. Having experienced the rigorous work culture of Japan's healthcare sector, I bring a rare combination of extreme adaptability, high empathy, and relentless problem-solving to the tech space." data-jp="私はハードコアなシステムモッディングと人間中心のデザインの交差点で活動しています。日本の医療現場の厳しい労働文化を経験し、極めて高い適応力、高い共感力、そして執拗な問題解決能力をテクノロジーの分野にもたらします。">
+                            I operate at the intersection of hardcore system modding and human-centric design. Having experienced the rigorous work culture of Japan's healthcare sector, I bring a rare combination of extreme adaptability, high empathy, and relentless problem-solving to the tech space.
+                        </p>
+                        
+                        <h2 class="text-4xl font-black mb-10 tracking-tighter" data-en="The Journey" data-jp="私の歩み">The Journey</h2>
+                        
+                        <div class="timeline-container">
+                            <div class="timeline-line"></div>
+                            
+                            <div class="timeline-item">
+                                <div class="timeline-dot active"></div>
+                                <h4 class="font-black text-xl timeline-title" data-en="Hybrid Developer & Architect" data-jp="ハイブリッド開発者とアーキテクト">Hybrid Developer & Architect</h4>
+                                <p class="text-miku font-bold text-sm mb-1">Apr 2026 - Present • Indonesia</p>
+                                <p class="text-slate-500 text-sm" data-en="Returned to base. Currently focusing on custom OS hardening, web security, and developing the Nihongo Core learning platform." data-jp="拠点に帰還。現在はカスタムOSの堅牢化、Webセキュリティ、Nihongo Core学習プラットフォームの開発に注力。">Returned to base. Currently focusing on custom OS hardening, web security, and developing the Nihongo Core learning platform.</p>
+                            </div>
+                            
+                            <div class="timeline-item">
+                                <div class="timeline-dot"></div>
+                                <h4 class="font-black text-xl timeline-title" data-en="Kaigo Professional & Cultural Immersion" data-jp="介護のプロと文化の没入">Kaigo Professional & Cultural Immersion</h4>
+                                <p class="text-galaxy font-bold text-sm mb-1">2025 - Apr 2026 • Hokkaido, Japan</p>
+                                <p class="text-slate-500 text-sm mb-2" data-en="Worked in the intensive caregiving sector. Forged mental resilience, cross-cultural communication, and deep user empathy." data-jp="集中介護部門で勤務。精神的回復力、異文化コミュニケーション、深いユーザーの共感力を鍛え上げました。">Worked in the intensive caregiving sector. Forged mental resilience, cross-cultural communication, and deep user empathy.</p>
+                                <div class="flex flex-wrap gap-2 mt-2">
+                                    <span class="text-[10px] font-mono bg-miku/20 text-miku-dark px-2 py-1 rounded font-bold border border-miku/30">JLPT N3 Certified</span>
+                                    <span class="text-[10px] font-mono bg-galaxy/20 text-galaxy-dark px-2 py-1 rounded font-bold border border-galaxy/30">Care Basic Training (認知症介護基礎研修)</span>
+                                </div>
+                            </div>
+        
+                            <div class="timeline-item">
+                                <div class="timeline-dot"></div>
+                                <h4 class="font-black text-xl timeline-title" data-en="Frontend & System Modder" data-jp="フロントエンドとシステムモッダー">Frontend & System Modder</h4>
+                                <p class="text-slate-500 font-bold text-sm mb-1">2021 - 2024</p>
+                                <p class="text-slate-500 text-sm" data-en="Mastered modern UI frameworks, dual-boot environment hardening, and advanced hardware/workspace modding." data-jp="最新のUIフレームワーク、デュアルブート環境の堅牢化、高度なハードウェア/ワークスペースのモッディングを習得。">Mastered modern UI frameworks, dual-boot environment hardening, and advanced hardware/workspace modding.</p>
+                            </div>
+                        </div>
+        
+                        <div class="mt-12 flex flex-wrap gap-4">
+                            <a href="https://facebook.com/21xthSerenade" target="_blank" class="w-12 h-12 flex items-center justify-center rounded-2xl bg-white/70 text-blue-600 hover:bg-blue-600 hover:text-white transition-all shadow-md"><i class="fab fa-facebook-f text-xl"></i></a>
+                            <a href="https://instagram.com/takayuki_404" target="_blank" class="w-12 h-12 flex items-center justify-center rounded-2xl bg-white/70 text-pink-500 hover:bg-pink-500 hover:text-white transition-all shadow-md"><i class="fab fa-instagram text-xl"></i></a>
+                            <a href="https://wa.me/817091960640" target="_blank" class="w-12 h-12 flex items-center justify-center rounded-2xl bg-white/70 text-green-500 hover:bg-green-500 hover:text-white transition-all shadow-md"><i class="fab fa-whatsapp text-xl"></i></a>
+                            <a href="https://discord.com/users/21xth_serenade" target="_blank" class="w-12 h-12 flex items-center justify-center rounded-2xl bg-white/70 text-indigo-500 hover:bg-indigo-500 hover:text-white transition-all shadow-md"><i class="fab fa-discord text-xl"></i></a>
+                            <a href="https://github.com/21xthSerenade" target="_blank" class="w-12 h-12 flex items-center justify-center rounded-2xl bg-white/70 text-slate-800 hover:bg-slate-800 hover:text-white transition-all shadow-md"><i class="fab fa-github text-xl"></i></a>
+                        </div>
+                    </div>
+                    <div class="flex-1 order-1 md:order-2 flex justify-center w-full">
+                        <img src="/WhatsApp Image 2026-05-07 at 16.48.27.jpeg" alt="Color Profile" class="w-full h-[40rem] object-cover rounded-[3rem] shadow-2xl border-4 border-white transition-transform hover:scale-105 duration-500" style="object-position: top;" onerror="this.src='https://placehold.co/800x800/3b82f6/ffffff?text=Color+Pic'">
+                    </div>
+                </div>
+            </div>
+        </section>        <section id="contact" class="py-32">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-black text-slate-900 tracking-tighter mb-4" data-en="Let's Launch." data-jp="打ち上げましょう。">Let's Launch.</h2>
+                <p class="text-slate-500 font-medium" data-en="Ready to start your journey to the stars? Send me a signal." data-jp="星への旅を始める準備はできましたか？シグナルを送ってください。">Ready to start your journey to the stars? Send me a signal.</p>
+            </div>
+        
+            <div class="max-w-6xl mx-auto glass-card rounded-[4rem] p-6 md:p-10 border-white/50 shadow-2xl">
+                <form action="https://formsubmit.co/rokurotakayuki.ltd@gmail.com" method="POST" class="flex flex-col md:flex-row gap-6 w-full items-center">
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="text" placeholder="Name" 
+                        class="w-full px-6 py-4 rounded-full contact-input placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-miku transition-all">
+                    <input type="email" placeholder="Email" 
+                        class="w-full px-6 py-4 rounded-full contact-input placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-miku transition-all">
+                    <input type="text" placeholder="Message" 
+                        class="w-full px-6 py-4 rounded-full contact-input placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-miku transition-all">
+                    <button type="submit" class="w-full md:w-auto bg-slate-900 text-white px-16 py-6 rounded-full font-black text-lg shadow-2xl hover:scale-105 active:scale-95 transition-all">
+                        SEND
+                    </button>
+                </form>
+            </div>
+            
+            <footer class="mt-20 text-center text-slate-400 text-xs font-bold tracking-widest uppercase">
+                &copy; 2026 Takayuki Portfolio • Made with Stardust
+            </footer>
+        </section>    </main>
 
-<section id="focus">
-  <div class="sec-head"><span class="note">♫</span><h2>What I focus on</h2></div>
-  <p class="sec-sub">Three tracks on repeat.</p>
-  <div class="grid">
-    <article class="card"><h3>Web & mobile apps</h3><p>Dashboards, tools, Flutter apps, and small products that solve annoying everyday problems.</p></article>
-    <article class="card"><h3>Bug bounty</h3><p>Broken access control, IDOR, injection, and the quiet little logic bugs everyone else scrolls past.</p></article>
-    <article class="card"><h3>Low-level curiosity</h3><p>Bootloaders, kernels, and understanding devices properly instead of just using them.</p></article>
-  </div>
-</section>
-
-<section id="projects">
-  <div class="sec-head"><span class="note">♪</span><h2>Projects</h2></div>
-  <p class="sec-sub">A few tracks from the album. The full list lives on GitHub.</p>
-  <div class="grid">
-    <article class="card"><span class="badge">GO</span><h3><a href="https://github.com/21xthSerenade/meguri">meguri</a></h3><p>Self-hosted multi-provider AI router with key rotation and failover.</p></article>
-    <article class="card"><span class="badge">JAVASCRIPT</span><h3><a href="https://github.com/21xthSerenade/love-letter">love-letter</a></h3><p>A small web project with a personal touch.</p></article>
-    <article class="card"><span class="badge">PYTHON</span><h3><a href="https://github.com/21xthSerenade/OSINT-Scanner">OSINT-Scanner</a></h3><p>Scanner for open-source intelligence workflows.</p></article>
-    <article class="card"><span class="badge">AOSP</span><h3><a href="https://github.com/21xthSerenade/device_xiaomi_gale">Xiaomi gale trees</a></h3><p>Device, vendor, and kernel trees for custom ROM work.</p></article>
-    <article class="card"><span class="badge">FLUTTER</span><h3>Mobile experiments</h3><p>Notes apps and everyday tools built with Flutter and Dart.</p></article>
-    <article class="card"><span class="badge">SECURITY</span><h3>Plugin audits</h3><p>WordPress plugin source audits, lab-verified before disclosure.</p></article>
-  </div>
-</section>
-
-<section id="stack">
-  <div class="sec-head"><span class="note">♫</span><h2>Tech stack</h2></div>
-  <p class="sec-sub">Instruments I can actually play.</p>
-  <div class="tags">
-    <span class="tag">JavaScript</span><span class="tag">TypeScript</span><span class="tag">PHP</span><span class="tag">Python</span>
-    <span class="tag">Go</span><span class="tag">Dart</span><span class="tag">Java</span><span class="tag">C / C++</span>
-    <span class="tag">React</span><span class="tag">Next.js</span><span class="tag">Vue</span><span class="tag">Flutter</span>
-    <span class="tag">Node.js</span><span class="tag">Laravel</span><span class="tag">WordPress</span>
-    <span class="tag">MySQL</span><span class="tag">MariaDB</span><span class="tag">PostgreSQL</span><span class="tag">MongoDB</span><span class="tag">Redis</span>
-    <span class="tag">Linux</span><span class="tag">Docker</span><span class="tag">Nginx</span><span class="tag">AWS</span>
-    <span class="tag">Cloudflare</span><span class="tag">Android / AOSP</span>
-  </div>
-</section>
-
-<section id="journey">
-  <div class="sec-head"><span class="note">♪</span><h2>Journey</h2></div>
-  <p class="sec-sub">How the setlist evolved.</p>
-  <div class="timeline">
-    <div class="row"><div class="when">Android era</div><div><strong>Custom ROMs & device trees</strong><p>Started by taking phones apart in software: device, vendor, and kernel trees for Xiaomi devices.</p></div></div>
-    <div class="row"><div class="when">App era</div><div><strong>Flutter & fullstack web</strong><p>Built mobile apps and web products end to end, frontend to database.</p></div></div>
-    <div class="row"><div class="when">Security era</div><div><strong>Bug bounty research</strong><p>Auditing PHP, WordPress, SQL, and APIs, verifying findings in a lab, disclosing responsibly.</p></div></div>
-    <div class="row"><div class="when">Now</div><div><strong>Building & breaking</strong><p>Same loop, better tools: ship it, test it, try to break it, fix it.</p></div></div>
-  </div>
-</section>
-
-<section id="contact">
-  <div class="contact">
-    <h2>Say hi ♪</h2>
-    <p>
-      <a href="https://github.com/21xthSerenade">GitHub</a> ·
-      <a href="https://facebook.com/21xthSerenade">Facebook</a> ·
-      <a href="https://instagram.com/MegurineX">Instagram</a> ·
-      <a href="https://x.com/21xth_Serenade">X</a> ·
-      <a href="mailto:ariefrhmns02@gmail.com">Email</a> ·
-      <a href="https://ko-fi.com/MegurineX">Ko-fi</a>
-    </p>
-  </div>
-</section>
-
-<footer>21xth Serenade ♪ hosted on GitHub Pages</footer>
-</div>
+    <div class="fixed bottom-6 right-6 z-[100]">
+        <div class="glass-card rounded-full p-2 pr-6 flex items-center gap-4 shadow-2xl border border-white" id="playerNode">
+            <button id="playBtn" onclick="window.toggleMusic()" class="w-10 h-10 rounded-full bg-gradient-to-tr from-galaxy to-miku text-white flex items-center justify-center shadow-md"><i class="fas fa-play" id="playIcon"></i></button>
+            <div class="flex flex-col">
+                <div class="flex items-center gap-2">
+                    <span class="text-[10px] font-bold text-gray-800">Hatsune Miku - Rolling Girl.mp3</span>
+                    <div class="flex items-end gap-1 h-2" id="visualizer">
+                        <div class="vis-bar"></div><div class="vis-bar" style="animation-delay: 0.2s"></div><div class="vis-bar" style="animation-delay: 0.4s"></div>
+                    </div>
+                </div>
+                <span class="text-[8px] text-gray-400 font-mono tracking-tighter">ENCRYPTED_SIGNAL</span>
+            </div>
+            <audio id="bgMusic" loop><source src="https://soundcloud.com/hatsune_uke/hatsune-miku-rolling-girl?utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing" type="audio/mpeg"></audio>
+        </div>
+    </div>
 </body>
 </html>
