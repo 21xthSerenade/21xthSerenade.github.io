@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>21xth Serenade — Fullstack Developer & Security Researcher</title>
+<meta name="description" content="Portfolio of 21xth Serenade: fullstack development, security research, and AOSP tinkering.">
+<style>
+:root{--bg:#07131a;--card:#0d2230;--text:#e6f4f8;--muted:#9fc3d1;--accent:#39c5cf;--accent2:#7dd3fc}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(1000px 500px at 80% -10%,#164e63,transparent),var(--bg);color:var(--text);line-height:1.65}
+a{color:var(--accent2);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1040px;margin:auto;padding:28px 20px 70px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{font-weight:800;letter-spacing:.02em}.links{display:flex;gap:18px;flex-wrap:wrap}
+.hero{padding:56px 0 34px}.hero img{width:100%;border-radius:18px;border:1px solid #1e4356}
+h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.05;margin:34px 0 10px}
+.lead{font-size:1.15rem;color:var(--muted);max-width:760px}
+.btn{display:inline-block;background:var(--accent);color:#04202a;font-weight:700;padding:11px 18px;border-radius:999px;margin:14px 10px 0 0}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid #2b5a70}
+section{margin-top:54px}h2{font-size:1.7rem;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:linear-gradient(160deg,#102b3c,var(--card));border:1px solid #1d4256;border-radius:16px;padding:20px}
+.card h3{margin:0 0 8px}.card p{color:var(--muted);margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:9px}.tag{border:1px solid #28566d;background:#0b2433;padding:6px 11px;border-radius:999px;font-size:.92rem}
+footer{margin-top:64px;color:var(--muted);border-top:1px solid #1d4256;padding-top:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <div class="logo">21xth Serenade</div>
+  <div class="links"><a href="#about">About</a><a href="#projects">Projects</a><a href="#stack">Stack</a><a href="#contact">Contact</a></div>
+</nav>
+
+<header class="hero">
+  <img src="assets/banner.svg" alt="21xth Serenade banner">
+  <h1>Fullstack developer.<br>Security researcher.<br>AOSP tinkerer.</h1>
+  <p class="lead">I build for the web, mobile, and Android, and I audit PHP, WordPress, SQL, and APIs in a local lab so things break there instead of in production.</p>
+  <a class="btn" href="https://github.com/21xthSerenade">GitHub</a>
+  <a class="btn ghost" href="mailto:ariefrhmns02@gmail.com">Email me</a>
+</header>
+
+<section id="about">
+<h2>A bit about me</h2>
+<p>Most of my projects start with curiosity: a tool I wish existed, a device I want to understand properly, or a piece of code that looks like it is hiding something interesting. I work across the stack, from interfaces and APIs to databases, mobile apps, Android device trees, and kernels. Away from code, I am usually watching anime or reading manga. Evangelion has a permanent place in my head.</p>
+</section>
+
+<section id="projects">
+<h2>A few things I've built</h2>
+<div class="grid">
+  <article class="card"><h3><a href="https://github.com/21xthSerenade/meguri">meguri</a></h3><p>A lightweight, self-hosted multi-provider AI router with key rotation and failover, written in Go.</p></article>
+  <article class="card"><h3><a href="https://github.com/21xthSerenade/love-letter">love-letter</a></h3><p>A small JavaScript project with a personal touch.</p></article>
+  <article class="card"><h3><a href="https://github.com/21xthSerenade/OSINT-Scanner">OSINT-Scanner</a></h3><p>A Python scanner for open-source intelligence workflows.</p></article>
+  <article class="card"><h3><a href="https://github.com/21xthSerenade/device_xiaomi_gale">Xiaomi gale trees</a></h3><p>Device, vendor, and kernel tree work for AOSP on Xiaomi gale.</p></article>
+</div>
+</section>
+
+<section id="stack">
+<h2>Tools I use</h2>
+<div class="tags">
+<span class="tag">JavaScript</span><span class="tag">TypeScript</span><span class="tag">PHP</span><span class="tag">Python</span><span class="tag">Go</span><span class="tag">Dart</span><span class="tag">Java</span><span class="tag">C++</span>
+<span class="tag">React</span><span class="tag">Next.js</span><span class="tag">Vue</span><span class="tag">Flutter</span><span class="tag">Node.js</span><span class="tag">Laravel</span><span class="tag">WordPress</span>
+<span class="tag">MySQL</span><span class="tag">MariaDB</span><span class="tag">PostgreSQL</span><span class="tag">MongoDB</span><span class="tag">Redis</span>
+<span class="tag">Linux</span><span class="tag">Docker</span><span class="tag">Nginx</span><span class="tag">AWS</span><span class="tag">Cloudflare</span><span class="tag">Android / AOSP</span>
+</div>
+</section>
+
+<section id="contact">
+<h2>Contact</h2>
+<p><a href="https://facebook.com/21xthSerenade">Facebook</a> · <a href="https://instagram.com/MegurineX">Instagram</a> · <a href="https://x.com/21xth_Serenade">X</a> · <a href="mailto:ariefrhmns02@gmail.com">ariefrhmns02@gmail.com</a> · <a href="https://ko-fi.com/MegurineX">Ko-fi</a></p>
+</section>
+
+<footer>Built with plain HTML and hosted on GitHub Pages.</footer>
+</div>
+</body>
+</html>
