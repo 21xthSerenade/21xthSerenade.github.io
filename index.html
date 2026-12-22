@@ -8,7 +8,24 @@
 <meta name="description" content="Arief Rahmansyah, also known as 21xth Serenade. Android developer and security researcher. Creator of LilyBloom Music.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23111'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle' fill='%23fff' font-family='Georgia'%3EA%3C/text%3E%3C/svg%3E">
 <script>
-(function(){try{var t=localStorage.getItem('portfolio-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();
+(function(){
+  try{var t=localStorage.getItem('portfolio-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}
+  var lang=null;
+  try{lang=localStorage.getItem('portfolio-lang');}catch(e){}
+  if(lang!=='id'&&lang!=='en'&&lang!=='ja'){
+    var nav=(navigator.language||'en').toLowerCase();
+    lang=nav.indexOf('id')===0?'id':(nav.indexOf('ja')===0?'ja':'en');
+  }
+  document.documentElement.lang=lang;
+  document.documentElement.dataset.lang=lang;
+  if(lang==='ja'){
+    var l=document.createElement('link');l.id='notoSansJp';l.rel='stylesheet';
+    l.href='https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap';
+    document.head.appendChild(l);
+  }
+  document.documentElement.classList.add('i18n-pending');
+  setTimeout(function(){document.documentElement.classList.remove('i18n-pending');},2000);
+})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -110,116 +127,137 @@ h1,h2,h3{text-wrap:balance}
 .row-shots figcaption{margin-top:.5rem;text-align:center}
 .row-links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.4rem}
 @media(max-width:700px){.row{grid-template-columns:44px 1fr}.row .meta{grid-column:2;text-align:left;padding-top:0}.row-shot{margin:1.2rem 0 0;max-width:560px}.row-shot img{width:100%;height:auto;display:block;border:1px solid var(--border);border-radius:14px}.row-shot.tall{max-width:300px}.row-shot figcaption{margin-top:.5rem;color:var(--faint)}.row-shots{grid-template-columns:repeat(2,1fr)}}
+html.i18n-pending body{visibility:hidden}
+.lang-wrap{position:relative}
+.lang-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;height:38px;padding:0 .85rem;cursor:pointer;font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.1em;line-height:1}
+.lang-menu{position:absolute;right:0;top:calc(100% + 8px);background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:6px;min-width:190px;box-shadow:var(--shadow);display:none;z-index:30}
+.lang-menu.open{display:block}
+.lang-menu button{display:flex;justify-content:space-between;align-items:center;gap:1.2rem;width:100%;background:none;border:0;cursor:pointer;border-radius:9px;padding:.55rem .7rem;color:var(--text);font:inherit;font-size:.92rem;text-align:left}
+.lang-menu button:hover{background:var(--surface2)}
+.lang-menu button[aria-checked="true"]{font-weight:700}
+.lang-menu .code{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.1em;color:var(--faint)}
+html[lang="ja"] body{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,system-ui,sans-serif;line-height:1.8}
+html[lang="ja"] .serif{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",Georgia,serif}
+html[lang="ja"] .mono,html[lang="ja"] .tag{text-transform:none;letter-spacing:.06em}
+@media(max-width:560px){.logo span{display:none}.nav{gap:.7rem}}
 </style>
 </head>
 <body>
-<a class="skip" href="#work">Skip to selected work</a>
+<a class="skip" href="#work" data-i18n="skip">Skip to selected work</a>
 <header>
   <div class="wrap nav">
     <a class="logo" href="#top">Arief Rahmansyah <span>/ 21xth Serenade</span></a>
     <nav>
-      <a href="#work">Work</a>
-      <a href="#about">About</a>
-      <a href="#journey">Journey</a>
-      <a href="#contact">Contact</a>
+      <a href="#work" data-i18n="navWork">Work</a>
+      <a href="#about" data-i18n="navAbout">About</a>
+      <a href="#journey" data-i18n="navJourney">Journey</a>
+      <a href="#contact" data-i18n="navContact">Contact</a>
     </nav>
-    <button class="theme-btn" id="themeBtn" aria-label="Toggle theme">◐</button>
+    <div class="lang-wrap">
+      <button class="lang-btn" id="langBtn" aria-haspopup="menu" aria-expanded="false" aria-label="Select language" data-i18n-aria="langLabel"><span id="langCurrent">EN</span> <span aria-hidden="true">▾</span></button>
+      <div class="lang-menu" id="langMenu" role="menu" aria-label="Select language" data-i18n-aria="langLabel">
+        <button type="button" role="menuitemradio" aria-checked="false" data-lang-option="id">Bahasa Indonesia <span class="code">ID</span></button>
+        <button type="button" role="menuitemradio" aria-checked="false" data-lang-option="en">English <span class="code">EN</span></button>
+        <button type="button" role="menuitemradio" aria-checked="false" data-lang-option="ja">日本語 <span class="code">JA</span></button>
+      </div>
+    </div>
+    <button class="theme-btn" id="themeBtn" aria-label="Toggle theme" data-i18n-aria="themeLabel">◐</button>
   </div>
 </header>
 
 <main id="top">
   <div class="wrap hero">
-    <p class="mono">Android Developer · Security Researcher · Jakarta, Indonesia</p>
+    <p class="mono" data-i18n="heroRole">Android Developer · Security Researcher · Jakarta, Indonesia</p>
     <h1>Arief<br>Rahmansyah<span class="serif">.</span></h1>
-    <p class="alias">Also known as 21xth Serenade</p>
+    <p class="alias" data-i18n="alias">Also known as 21xth Serenade</p>
     <p class="slogan">Building quiet software, hunting loud bugs.</p>
-    <p class="lead">I build Android apps people actually keep on their home screen, and I read other people's code looking for the bug they missed. Previously a caregiver in Chitose, Hokkaido, now back in Jakarta building in the open.</p>
+    <p class="lead" data-i18n="lead">I build Android apps people actually keep on their home screen, and I read other people's code looking for the bug they missed. Previously a caregiver in Chitose, Hokkaido, now back in Jakarta building in the open.</p>
     <div class="hero-actions">
-      <a class="btn primary" href="#work">Selected work</a>
+      <a class="btn primary" href="#work" data-i18n="heroWork">Selected work</a>
       <a class="btn" href="https://github.com/21xthSerenade" target="_blank" rel="noreferrer">GitHub ↗</a>
-      <a class="btn" href="mailto:21xth.serenade@gmail.com">Email me</a>
+      <a class="btn" href="mailto:21xth.serenade@gmail.com" data-i18n="emailMe">Email me</a>
     </div>
   </div>
 
   <section id="work">
     <div class="wrap">
-      <div class="sec-head" data-reveal><p class="mono">01</p><h2>Selected <span class="serif">work</span></h2></div>
+      <div class="sec-head" data-reveal><p class="mono">01</p><h2 data-i18n-html="workTitle">Selected <span class="serif">work</span></h2></div>
 
       <div class="index">
         <article class="row" data-reveal>
           <p class="num">01</p>
           <div>
             <h3><a href="https://lilybloom-music.vercel.app" target="_blank" rel="noreferrer">LilyBloom <span class="serif">Music</span></a></h3>
-            <p>An elegant YouTube Music client for Android, forked from BitChord and rebuilt around lyrics: synced karaoke lines, Floating Lyrics over other apps, a custom Dynamic Island, ambient lock screen, a poster studio, and lyric videos rendered in five programming languages. Free, open source, no gated features.</p>
+            <p data-i18n="lilyDesc">An elegant YouTube Music client for Android, forked from BitChord and rebuilt around lyrics: synced karaoke lines, Floating Lyrics over other apps, a custom Dynamic Island, ambient lock screen, a poster studio, and lyric videos rendered in five programming languages. Free, open source, no gated features.</p>
             <div class="stats" style="margin-bottom:0">
-              <div class="stat"><b id="dlCount">·</b><span class="mono">Downloads</span></div>
-              <div class="stat"><b id="dlVersion">v2.0.1</b><span class="mono">Latest release</span></div>
-              <div class="stat"><b>21</b><span class="mono">Languages</span></div>
-              <div class="stat"><b>Android 8+</b><span class="mono">System</span></div>
+              <div class="stat"><b id="dlCount">·</b><span class="mono" data-i18n="statDownloads">Downloads</span></div>
+              <div class="stat"><b id="dlVersion">v2.0.1</b><span class="mono" data-i18n="statLatest">Latest release</span></div>
+              <div class="stat"><b>21</b><span class="mono" data-i18n="statLanguages">Languages</span></div>
+              <div class="stat"><b>Android 8+</b><span class="mono" data-i18n="statSystem">System</span></div>
             </div>
             <div class="row-shots">
-              <figure><img src="assets/player.webp" alt="LilyBloom Music player" width="520" height="1113" loading="lazy"><figcaption class="mono">Player</figcaption></figure>
-              <figure><img src="assets/floating-lyrics.webp" alt="LilyBloom Floating Lyrics" width="520" height="1113" loading="lazy"><figcaption class="mono">Floating Lyrics</figcaption></figure>
-              <figure><img src="assets/dynamic-island.webp" alt="LilyBloom Dynamic Island" width="520" height="1113" loading="lazy"><figcaption class="mono">Dynamic Island</figcaption></figure>
-              <figure><img src="assets/poster-studio.webp" alt="LilyBloom Poster Studio" width="520" height="1113" loading="lazy"><figcaption class="mono">Poster Studio</figcaption></figure>
+              <figure><img src="assets/player.webp" alt="LilyBloom Music player" data-i18n-alt="altPlayer" width="520" height="1113" loading="lazy"><figcaption class="mono" data-i18n="capPlayer">Player</figcaption></figure>
+              <figure><img src="assets/floating-lyrics.webp" alt="LilyBloom Floating Lyrics" data-i18n-alt="altFloating" width="520" height="1113" loading="lazy"><figcaption class="mono">Floating Lyrics</figcaption></figure>
+              <figure><img src="assets/dynamic-island.webp" alt="LilyBloom Dynamic Island" data-i18n-alt="altIsland" width="520" height="1113" loading="lazy"><figcaption class="mono">Dynamic Island</figcaption></figure>
+              <figure><img src="assets/poster-studio.webp" alt="LilyBloom Poster Studio" data-i18n-alt="altPoster" width="520" height="1113" loading="lazy"><figcaption class="mono">Poster Studio</figcaption></figure>
             </div>
             <div class="row-links">
-              <a class="btn primary" href="https://lilybloom-music.vercel.app" target="_blank" rel="noreferrer">Website ↗</a>
+              <a class="btn primary" href="https://lilybloom-music.vercel.app" target="_blank" rel="noreferrer" data-i18n="linkWebsite">Website ↗</a>
               <a class="btn" href="https://lilybloom-music.vercel.app/wiki" target="_blank" rel="noreferrer">Wiki ↗</a>
               <a class="btn" href="https://github.com/21xthSerenade/LilyBloom-Music" target="_blank" rel="noreferrer">GitHub ↗</a>
             </div>
           </div>
-          <div class="meta">Android · Open source<br>GPL-3.0</div>
+          <div class="meta" data-i18n-html="metaLily">Android · Open source<br>GPL-3.0</div>
         </article>
         <article class="row" data-reveal>
           <p class="num">02</p>
           <div>
             <h3><a href="https://github.com/21xthSerenade/AriaForge" target="_blank" rel="noreferrer">AriaForge</a></h3>
-            <p>Kali tools for Android, forked from Termux. A full catalog of security tooling in a native app, with compatibility labels as information only, never as a gate.</p>
+            <p data-i18n="ariaDesc">Kali tools for Android, forked from Termux. A full catalog of security tooling in a native app, with compatibility labels as information only, never as a gate.</p>
             <div class="tags"><span class="tag">Kotlin</span><span class="tag">Termux</span><span class="tag">GPL-3.0</span></div>
             <div class="row-shots">
-              <figure><img src="assets/ariaforge-welcome.webp" alt="AriaForge welcome screen from the Ruang mockup" width="520" height="1113" loading="lazy"><figcaption class="mono">Welcome</figcaption></figure>
-              <figure><img src="assets/ariaforge-catalog.webp" alt="AriaForge tools catalog from the Ruang mockup" width="520" height="1113" loading="lazy"><figcaption class="mono">Catalog</figcaption></figure>
-              <figure><img src="assets/ariaforge-terminal.webp" alt="AriaForge terminal from the Ruang mockup" width="520" height="1113" loading="lazy"><figcaption class="mono">Terminal</figcaption></figure>
-              <figure><img src="assets/ariaforge-settings.webp" alt="AriaForge settings from the Ruang mockup" width="520" height="1113" loading="lazy"><figcaption class="mono">Settings</figcaption></figure>
+              <figure><img src="assets/ariaforge-welcome.webp" alt="AriaForge welcome screen from the Ruang mockup" data-i18n-alt="altAriaWelcome" width="520" height="1113" loading="lazy"><figcaption class="mono" data-i18n="capWelcome">Welcome</figcaption></figure>
+              <figure><img src="assets/ariaforge-catalog.webp" alt="AriaForge tools catalog from the Ruang mockup" data-i18n-alt="altAriaCatalog" width="520" height="1113" loading="lazy"><figcaption class="mono" data-i18n="capCatalog">Catalog</figcaption></figure>
+              <figure><img src="assets/ariaforge-terminal.webp" alt="AriaForge terminal from the Ruang mockup" data-i18n-alt="altAriaTerminal" width="520" height="1113" loading="lazy"><figcaption class="mono" data-i18n="capTerminal">Terminal</figcaption></figure>
+              <figure><img src="assets/ariaforge-settings.webp" alt="AriaForge settings from the Ruang mockup" data-i18n-alt="altAriaSettings" width="520" height="1113" loading="lazy"><figcaption class="mono" data-i18n="capSettings">Settings</figcaption></figure>
             </div>
           </div>
-          <div class="meta">Android · Security tools<a class="go" href="https://github.com/21xthSerenade/AriaForge" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+          <div class="meta"><span data-i18n="metaAria">Android · Security tools</span><a class="go" href="https://github.com/21xthSerenade/AriaForge" target="_blank" rel="noreferrer">GitHub ↗</a></div>
         </article>
         <article class="row" data-reveal>
           <p class="num">03</p>
           <div>
             <h3><a href="https://github.com/21xthSerenade/cantarella-framework" target="_blank" rel="noreferrer">Cantarella Framework</a></h3>
-            <p>A modular security framework with 186 modules, an interactive CLI called canta, and a local web GUI. One framework, many branches.</p>
+            <p data-i18n="cantDesc">A modular security framework with 186 modules, an interactive CLI called canta, and a local web GUI. One framework, many branches.</p>
             <div class="tags"><span class="tag">CLI</span><span class="tag">Web GUI</span><span class="tag">Apache-2.0</span></div>
-            <figure class="row-shot wide"><img src="assets/cantarella.webp" alt="Cantarella Framework website mockup" loading="lazy"><figcaption class="mono">Website mockup</figcaption></figure>
+            <figure class="row-shot wide"><img src="assets/cantarella.webp" alt="Cantarella Framework website mockup" data-i18n-alt="altCant" loading="lazy"><figcaption class="mono" data-i18n="cantCap">Website mockup</figcaption></figure>
           </div>
-          <div class="meta">Security framework<a class="go" href="https://21xthserenade.github.io/cantarella-framework/" target="_blank" rel="noreferrer">Website ↗</a><a class="go" href="https://github.com/21xthSerenade/cantarella-framework/wiki" target="_blank" rel="noreferrer">Wiki ↗</a><a class="go" href="https://github.com/21xthSerenade/cantarella-framework" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+          <div class="meta"><span data-i18n="metaCant">Security framework</span><a class="go" href="https://21xthserenade.github.io/cantarella-framework/" target="_blank" rel="noreferrer" data-i18n="linkWebsite">Website ↗</a><a class="go" href="https://github.com/21xthSerenade/cantarella-framework/wiki" target="_blank" rel="noreferrer">Wiki ↗</a><a class="go" href="https://github.com/21xthSerenade/cantarella-framework" target="_blank" rel="noreferrer">GitHub ↗</a></div>
         </article>
         <article class="row" data-reveal>
           <p class="num">04</p>
           <div>
             <h3><a href="https://github.com/21xthSerenade/wp-audit" target="_blank" rel="noreferrer">wp-audit</a></h3>
-            <p>A deterministic WordPress plugin and theme security auditor. No AI, no API key. Fetch, static analysis, lab probes, strict-gate verdicts, and Patchstack-ready report drafts.</p>
-            <div class="tags"><span class="tag">WordPress</span><span class="tag">Static analysis</span><span class="tag">Bug bounty</span></div>
-            <figure class="row-shot wide"><img src="assets/wp-audit.webp" alt="wp-audit GUI dashboard" loading="lazy"><figcaption class="mono">GUI dashboard</figcaption></figure>
+            <p data-i18n="wpDesc">A deterministic WordPress plugin and theme security auditor. No AI, no API key. Fetch, static analysis, lab probes, strict-gate verdicts, and Patchstack-ready report drafts.</p>
+            <div class="tags"><span class="tag">WordPress</span><span class="tag" data-i18n="tagStatic">Static analysis</span><span class="tag" data-i18n="tagBugBounty">Bug bounty</span></div>
+            <figure class="row-shot wide"><img src="assets/wp-audit.webp" alt="wp-audit GUI dashboard" data-i18n-alt="altWp" loading="lazy"><figcaption class="mono" data-i18n="wpCap">GUI dashboard</figcaption></figure>
           </div>
-          <div class="meta">WordPress · Auditor<a class="go" href="https://github.com/21xthSerenade/wp-audit/wiki" target="_blank" rel="noreferrer">Wiki ↗</a><a class="go" href="https://github.com/21xthSerenade/wp-audit" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+          <div class="meta"><span data-i18n="metaWp">WordPress · Auditor</span><a class="go" href="https://github.com/21xthSerenade/wp-audit/wiki" target="_blank" rel="noreferrer">Wiki ↗</a><a class="go" href="https://github.com/21xthSerenade/wp-audit" target="_blank" rel="noreferrer">GitHub ↗</a></div>
         </article>
         <article class="row" data-reveal>
           <p class="num">05</p>
           <div>
             <h3><a href="https://github.com/21xthSerenade/meguri" target="_blank" rel="noreferrer">meguri</a></h3>
-            <p>A lightweight, self-hosted multi-provider AI router with key rotation and failover, written in Go. One endpoint in front of many providers.</p>
-            <div class="tags"><span class="tag">Go</span><span class="tag">Self-hosted</span><span class="tag">Failover</span></div>
+            <p data-i18n="meguriDesc">A lightweight, self-hosted multi-provider AI router with key rotation and failover, written in Go. One endpoint in front of many providers.</p>
+            <div class="tags"><span class="tag">Go</span><span class="tag" data-i18n="tagSelfHosted">Self-hosted</span><span class="tag" data-i18n="tagFailover">Failover</span></div>
             <div class="row-shots">
-              <figure><img src="assets/meguri-greeting.webp" alt="Meguri greeting screen from the mobile mockup" width="520" height="1113" loading="lazy"><figcaption class="mono">Greeting</figcaption></figure>
-              <figure><img src="assets/meguri-chat.webp" alt="Meguri chat screen from the mobile mockup" width="520" height="1113" loading="lazy"><figcaption class="mono">Chat</figcaption></figure>
-              <figure><img src="assets/meguri-accounts.webp" alt="Meguri provider accounts screen from the mobile mockup" width="520" height="1113" loading="lazy"><figcaption class="mono">Accounts</figcaption></figure>
-              <figure><img src="assets/meguri-settings.webp" alt="Meguri settings screen from the mobile mockup" width="520" height="1113" loading="lazy"><figcaption class="mono">Settings</figcaption></figure>
+              <figure><img src="assets/meguri-greeting.webp" alt="Meguri greeting screen from the mobile mockup" data-i18n-alt="altMeguriGreeting" width="520" height="1113" loading="lazy"><figcaption class="mono" data-i18n="capGreeting">Greeting</figcaption></figure>
+              <figure><img src="assets/meguri-chat.webp" alt="Meguri chat screen from the mobile mockup" data-i18n-alt="altMeguriChat" width="520" height="1113" loading="lazy"><figcaption class="mono" data-i18n="capChat">Chat</figcaption></figure>
+              <figure><img src="assets/meguri-accounts.webp" alt="Meguri provider accounts screen from the mobile mockup" data-i18n-alt="altMeguriAccounts" width="520" height="1113" loading="lazy"><figcaption class="mono" data-i18n="capAccounts">Accounts</figcaption></figure>
+              <figure><img src="assets/meguri-settings.webp" alt="Meguri settings screen from the mobile mockup" data-i18n-alt="altMeguriSettings" width="520" height="1113" loading="lazy"><figcaption class="mono" data-i18n="capSettings">Settings</figcaption></figure>
             </div>
           </div>
-          <div class="meta">Go · AI infrastructure<a class="go" href="https://github.com/21xthSerenade/meguri" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+          <div class="meta"><span data-i18n="metaMeguri">Go · AI infrastructure</span><a class="go" href="https://github.com/21xthSerenade/meguri" target="_blank" rel="noreferrer">GitHub ↗</a></div>
         </article>
       </div>
     </div>
@@ -227,18 +265,18 @@ h1,h2,h3{text-wrap:balance}
 
   <section id="about">
     <div class="wrap">
-      <div class="sec-head" data-reveal><p class="mono">02</p><h2>About</h2></div>
+      <div class="sec-head" data-reveal><p class="mono">02</p><h2 data-i18n="aboutTitle">About</h2></div>
       <div class="two">
         <div data-reveal>
-          <p>I'm <strong>Arief Rahmansyah</strong>, also known as <strong>21xth Serenade</strong>. I build fullstack web and mobile apps, dig into Android and AOSP, and spend a lot of time reading other people's code looking for the bug they missed.</p>
-          <p>PHP, WordPress, SQL, and APIs are my usual hunting ground for bug bounty research, verified in a local lab before anything gets reported. On the product side, LilyBloom Music is where design, lyrics timing, and Android platform limits all meet.</p>
-          <p>Away from the keyboard: anime, manga, and Miku on repeat.</p>
+          <p data-i18n-html="aboutP1">I'm <strong>Arief Rahmansyah</strong>, also known as <strong>21xth Serenade</strong>. I build fullstack web and mobile apps, dig into Android and AOSP, and spend a lot of time reading other people's code looking for the bug they missed.</p>
+          <p data-i18n="aboutP2">PHP, WordPress, SQL, and APIs are my usual hunting ground for bug bounty research, verified in a local lab before anything gets reported. On the product side, LilyBloom Music is where design, lyrics timing, and Android platform limits all meet.</p>
+          <p data-i18n="aboutP3">Away from the keyboard: anime, manga, and Miku on repeat.</p>
         </div>
         <div class="facts" data-reveal>
-          <div class="fact"><p class="mono">Based</p><span>Jakarta, Indonesia</span></div>
-          <div class="fact"><p class="mono">Focus</p><span>Android, security research</span></div>
-          <div class="fact"><p class="mono">Previously</p><span>Kaigo, Chitose, Hokkaido</span></div>
-          <div class="fact"><p class="mono">Open source</p><span>github.com/21xthSerenade</span></div>
+          <div class="fact"><p class="mono" data-i18n="factBased">Based</p><span data-i18n="factBasedVal">Jakarta, Indonesia</span></div>
+          <div class="fact"><p class="mono" data-i18n="factFocus">Focus</p><span data-i18n="factFocusVal">Android, security research</span></div>
+          <div class="fact"><p class="mono" data-i18n="factPrev">Previously</p><span data-i18n="factPrevVal">Kaigo, Chitose, Hokkaido</span></div>
+          <div class="fact"><p class="mono" data-i18n="factOss">Open source</p><span>github.com/21xthSerenade</span></div>
         </div>
       </div>
     </div>
@@ -246,31 +284,31 @@ h1,h2,h3{text-wrap:balance}
 
   <section id="certifications">
     <div class="wrap">
-      <div class="sec-head" data-reveal><p class="mono">03</p><h2>Certifications</h2></div>
+      <div class="sec-head" data-reveal><p class="mono">03</p><h2 data-i18n="certTitle">Certifications</h2></div>
       <div class="certs">
-        <article class="cert" data-reveal><p class="mono">EC-Council · 12 Feb 2024</p><h3>Ethical Hacking Essentials</h3><p>EHE completion certificate.</p></article>
-        <article class="cert" data-reveal><p class="mono">EC-Council · 12 Feb 2024</p><h3>Digital Forensics Essentials</h3><p>DFE completion certificate.</p></article>
-        <article class="cert" data-reveal><p class="mono">EC-Council · 12 Feb 2024</p><h3>Network Defense Essentials</h3><p>NDE completion certificate.</p></article>
+        <article class="cert" data-reveal><p class="mono" data-i18n="certDate">EC-Council · 12 Feb 2024</p><h3>Ethical Hacking Essentials</h3><p data-i18n="certEheSub">EHE completion certificate.</p></article>
+        <article class="cert" data-reveal><p class="mono" data-i18n="certDate">EC-Council · 12 Feb 2024</p><h3>Digital Forensics Essentials</h3><p data-i18n="certDfeSub">DFE completion certificate.</p></article>
+        <article class="cert" data-reveal><p class="mono" data-i18n="certDate">EC-Council · 12 Feb 2024</p><h3>Network Defense Essentials</h3><p data-i18n="certNdeSub">NDE completion certificate.</p></article>
       </div>
     </div>
   </section>
 
   <section id="journey">
     <div class="wrap">
-      <div class="sec-head" data-reveal><p class="mono">04</p><h2>The <span class="serif">journey</span></h2></div>
+      <div class="sec-head" data-reveal><p class="mono">04</p><h2 data-i18n-html="journeyTitle">The <span class="serif">journey</span></h2></div>
       <div class="timeline">
-        <div class="tl" data-reveal><p class="mono">2026, Present</p><div><h3>Android Developer and Security Researcher, Jakarta</h3><p>Back in Indonesia. Shipping LilyBloom Music, auditing WordPress and API code for bug bounty programs, and building security tooling in the open.</p></div></div>
-        <div class="tl" data-reveal><p class="mono">2025, Apr 2026</p><div><h3>Kaigo Professional, Chitose, Hokkaido</h3><p>Worked in intensive caregiving in Japan. Forged mental resilience, cross-cultural communication, and deep user empathy. Returning to Japan remains the long-term plan.</p></div></div>
-        <div class="tl" data-reveal><p class="mono">2021, 2024</p><div><h3>Frontend and System Modder</h3><p>Modern UI frameworks, dual-boot environment hardening, Android and AOSP device trees, and hardware workspace modding.</p></div></div>
+        <div class="tl" data-reveal><p class="mono" data-i18n="tl1Date">2026, Present</p><div><h3 data-i18n="tl1Title">Android Developer and Security Researcher, Jakarta</h3><p data-i18n="tl1Desc">Back in Indonesia. Shipping LilyBloom Music, auditing WordPress and API code for bug bounty programs, and building security tooling in the open.</p></div></div>
+        <div class="tl" data-reveal><p class="mono" data-i18n="tl2Date">2025, Apr 2026</p><div><h3 data-i18n="tl2Title">Kaigo Professional, Chitose, Hokkaido</h3><p data-i18n="tl2Desc">Worked in intensive caregiving in Japan. Forged mental resilience, cross-cultural communication, and deep user empathy. Returning to Japan remains the long-term plan.</p></div></div>
+        <div class="tl" data-reveal><p class="mono" data-i18n="tl3Date">2021, 2024</p><div><h3 data-i18n="tl3Title">Frontend and System Modder</h3><p data-i18n="tl3Desc">Modern UI frameworks, dual-boot environment hardening, Android and AOSP device trees, and hardware workspace modding.</p></div></div>
       </div>
     </div>
   </section>
 
   <section id="contact" class="contact">
     <div class="wrap">
-      <p class="mono" data-reveal>05 · Contact</p>
-      <h2 data-reveal style="margin-top:1rem">Let's build<br><span class="serif">something honest.</span></h2>
-      <p data-reveal>Open to Android development, security research, and freelance work. The fastest way to reach me is email.</p>
+      <p class="mono" data-reveal data-i18n="contactKicker">05 · Contact</p>
+      <h2 data-reveal style="margin-top:1rem" data-i18n-html="contactTitle">Let's build<br><span class="serif">something honest.</span></h2>
+      <p data-reveal data-i18n="contactP">Open to Android development, security research, and freelance work. The fastest way to reach me is email.</p>
       <div data-reveal><a class="btn primary" href="mailto:21xth.serenade@gmail.com">21xth.serenade@gmail.com</a></div>
       <div class="socials" data-reveal>
         <a href="https://github.com/21xthSerenade" target="_blank" rel="noreferrer">GitHub · 21xthSerenade</a>
@@ -292,12 +330,348 @@ h1,h2,h3{text-wrap:balance}
 <footer>
   <div class="wrap" style="display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;width:100%">
     <span>© 2026 Arief Rahmansyah · 21xth Serenade</span>
-    <span class="mono">Jakarta</span>
+    <span class="mono" data-i18n="footerCity">Jakarta</span>
   </div>
 </footer>
 
 <script>
 (function(){
+  var I18N = {
+ "en": {
+  "metaTitle": "Arief Rahmansyah · Android Developer and Security Researcher",
+  "metaDesc": "Arief Rahmansyah, also known as 21xth Serenade. Android developer and security researcher. Creator of LilyBloom Music.",
+  "skip": "Skip to selected work",
+  "navWork": "Work",
+  "navAbout": "About",
+  "navJourney": "Journey",
+  "navContact": "Contact",
+  "themeLabel": "Toggle theme",
+  "langLabel": "Select language",
+  "heroRole": "Android Developer · Security Researcher · Jakarta, Indonesia",
+  "alias": "Also known as 21xth Serenade",
+  "lead": "I build Android apps people actually keep on their home screen, and I read other people's code looking for the bug they missed. Previously a caregiver in Chitose, Hokkaido, now back in Jakarta building in the open.",
+  "heroWork": "Selected work",
+  "emailMe": "Email me",
+  "workTitle": "Selected <span class=\"serif\">work</span>",
+  "lilyDesc": "An elegant YouTube Music client for Android, forked from BitChord and rebuilt around lyrics: synced karaoke lines, Floating Lyrics over other apps, a custom Dynamic Island, ambient lock screen, a poster studio, and lyric videos rendered in five programming languages. Free, open source, no gated features.",
+  "statDownloads": "Downloads",
+  "statLatest": "Latest release",
+  "statLanguages": "Languages",
+  "statSystem": "System",
+  "capPlayer": "Player",
+  "altPlayer": "LilyBloom Music player",
+  "altFloating": "LilyBloom Floating Lyrics",
+  "altIsland": "LilyBloom Dynamic Island",
+  "altPoster": "LilyBloom Poster Studio",
+  "linkWebsite": "Website ↗",
+  "metaLily": "Android · Open source<br>GPL-3.0",
+  "ariaDesc": "Kali tools for Android, forked from Termux. A full catalog of security tooling in a native app, with compatibility labels as information only, never as a gate.",
+  "capWelcome": "Welcome",
+  "capCatalog": "Catalog",
+  "capTerminal": "Terminal",
+  "capSettings": "Settings",
+  "altAriaWelcome": "AriaForge welcome screen from the Ruang mockup",
+  "altAriaCatalog": "AriaForge tools catalog from the Ruang mockup",
+  "altAriaTerminal": "AriaForge terminal from the Ruang mockup",
+  "altAriaSettings": "AriaForge settings from the Ruang mockup",
+  "metaAria": "Android · Security tools",
+  "cantDesc": "A modular security framework with 186 modules, an interactive CLI called canta, and a local web GUI. One framework, many branches.",
+  "cantCap": "Website mockup",
+  "altCant": "Cantarella Framework website mockup",
+  "metaCant": "Security framework",
+  "wpDesc": "A deterministic WordPress plugin and theme security auditor. No AI, no API key. Fetch, static analysis, lab probes, strict-gate verdicts, and Patchstack-ready report drafts.",
+  "tagStatic": "Static analysis",
+  "tagBugBounty": "Bug bounty",
+  "wpCap": "GUI dashboard",
+  "altWp": "wp-audit GUI dashboard",
+  "metaWp": "WordPress · Auditor",
+  "meguriDesc": "A lightweight, self-hosted multi-provider AI router with key rotation and failover, written in Go. One endpoint in front of many providers.",
+  "tagSelfHosted": "Self-hosted",
+  "tagFailover": "Failover",
+  "capGreeting": "Greeting",
+  "capChat": "Chat",
+  "capAccounts": "Accounts",
+  "altMeguriGreeting": "Meguri greeting screen from the mobile mockup",
+  "altMeguriChat": "Meguri chat screen from the mobile mockup",
+  "altMeguriAccounts": "Meguri provider accounts screen from the mobile mockup",
+  "altMeguriSettings": "Meguri settings screen from the mobile mockup",
+  "metaMeguri": "Go · AI infrastructure",
+  "aboutTitle": "About",
+  "aboutP1": "I'm <strong>Arief Rahmansyah</strong>, also known as <strong>21xth Serenade</strong>. I build fullstack web and mobile apps, dig into Android and AOSP, and spend a lot of time reading other people's code looking for the bug they missed.",
+  "aboutP2": "PHP, WordPress, SQL, and APIs are my usual hunting ground for bug bounty research, verified in a local lab before anything gets reported. On the product side, LilyBloom Music is where design, lyrics timing, and Android platform limits all meet.",
+  "aboutP3": "Away from the keyboard: anime, manga, and Miku on repeat.",
+  "factBased": "Based",
+  "factBasedVal": "Jakarta, Indonesia",
+  "factFocus": "Focus",
+  "factFocusVal": "Android, security research",
+  "factPrev": "Previously",
+  "factPrevVal": "Kaigo, Chitose, Hokkaido",
+  "factOss": "Open source",
+  "certTitle": "Certifications",
+  "certDate": "EC-Council · 12 Feb 2024",
+  "certEheSub": "EHE completion certificate.",
+  "certDfeSub": "DFE completion certificate.",
+  "certNdeSub": "NDE completion certificate.",
+  "journeyTitle": "The <span class=\"serif\">journey</span>",
+  "tl1Date": "2026, Present",
+  "tl1Title": "Android Developer and Security Researcher, Jakarta",
+  "tl1Desc": "Back in Indonesia. Shipping LilyBloom Music, auditing WordPress and API code for bug bounty programs, and building security tooling in the open.",
+  "tl2Date": "2025, Apr 2026",
+  "tl2Title": "Kaigo Professional, Chitose, Hokkaido",
+  "tl2Desc": "Worked in intensive caregiving in Japan. Forged mental resilience, cross-cultural communication, and deep user empathy. Returning to Japan remains the long-term plan.",
+  "tl3Date": "2021, 2024",
+  "tl3Title": "Frontend and System Modder",
+  "tl3Desc": "Modern UI frameworks, dual-boot environment hardening, Android and AOSP device trees, and hardware workspace modding.",
+  "contactKicker": "05 · Contact",
+  "contactTitle": "Let's build<br><span class=\"serif\">something honest.</span>",
+  "contactP": "Open to Android development, security research, and freelance work. The fastest way to reach me is email.",
+  "footerCity": "Jakarta"
+ },
+ "id": {
+  "metaTitle": "Arief Rahmansyah · Pengembang Android dan Peneliti Keamanan",
+  "metaDesc": "Arief Rahmansyah, dikenal juga sebagai 21xth Serenade. Pengembang Android dan peneliti keamanan. Pembuat LilyBloom Music.",
+  "skip": "Lewati ke karya pilihan",
+  "navWork": "Karya",
+  "navAbout": "Tentang",
+  "navJourney": "Perjalanan",
+  "navContact": "Kontak",
+  "themeLabel": "Ganti tema",
+  "langLabel": "Pilih bahasa",
+  "heroRole": "Pengembang Android · Peneliti Keamanan · Jakarta, Indonesia",
+  "alias": "Dikenal juga sebagai 21xth Serenade",
+  "lead": "Saya membangun aplikasi Android yang benar-benar disimpan orang di layar utama, dan saya membaca kode orang lain untuk mencari bug yang mereka lewatkan. Sebelumnya bekerja sebagai kaigo di Chitose, Hokkaido, sekarang kembali di Jakarta membangun secara terbuka.",
+  "heroWork": "Karya pilihan",
+  "emailMe": "Email saya",
+  "workTitle": "Karya <span class=\"serif\">pilihan</span>",
+  "lilyDesc": "Klien YouTube Music yang elegan untuk Android, di-fork dari BitChord dan dibangun ulang berpusat pada lirik: baris karaoke tersinkron, Floating Lyrics di atas aplikasi lain, Dynamic Island kustom, layar kunci ambient, studio poster, dan video lirik yang dirender dalam lima bahasa pemrograman. Gratis, open source, tanpa fitur yang dikunci.",
+  "statDownloads": "Unduhan",
+  "statLatest": "Rilis terbaru",
+  "statLanguages": "Bahasa",
+  "statSystem": "Sistem",
+  "capPlayer": "Pemutar",
+  "altPlayer": "Pemutar LilyBloom Music",
+  "altFloating": "Floating Lyrics LilyBloom",
+  "altIsland": "Dynamic Island LilyBloom",
+  "altPoster": "Poster Studio LilyBloom",
+  "linkWebsite": "Situs web ↗",
+  "metaLily": "Android · Open source<br>GPL-3.0",
+  "ariaDesc": "Tools Kali untuk Android, di-fork dari Termux. Katalog lengkap perangkat keamanan dalam aplikasi native, dengan label kompatibilitas hanya sebagai informasi, tidak pernah sebagai penghalang.",
+  "capWelcome": "Selamat datang",
+  "capCatalog": "Katalog",
+  "capTerminal": "Terminal",
+  "capSettings": "Pengaturan",
+  "altAriaWelcome": "Layar selamat datang AriaForge dari mockup Ruang",
+  "altAriaCatalog": "Katalog tools AriaForge dari mockup Ruang",
+  "altAriaTerminal": "Terminal AriaForge dari mockup Ruang",
+  "altAriaSettings": "Pengaturan AriaForge dari mockup Ruang",
+  "metaAria": "Android · Tools keamanan",
+  "cantDesc": "Framework keamanan modular dengan 186 modul, CLI interaktif bernama canta, dan GUI web lokal. Satu framework, banyak cabang.",
+  "cantCap": "Mockup situs web",
+  "altCant": "Mockup situs web Cantarella Framework",
+  "metaCant": "Framework keamanan",
+  "wpDesc": "Auditor keamanan plugin dan tema WordPress yang deterministik. Tanpa AI, tanpa API key. Fetch, analisis statis, probe lab, vonis strict-gate, dan draf laporan siap Patchstack.",
+  "tagStatic": "Analisis statis",
+  "tagBugBounty": "Bug bounty",
+  "wpCap": "Dashboard GUI",
+  "altWp": "Dashboard GUI wp-audit",
+  "metaWp": "WordPress · Auditor",
+  "meguriDesc": "Router AI multi-provider yang ringan dan self-hosted dengan rotasi key dan failover, ditulis dalam Go. Satu endpoint di depan banyak provider.",
+  "tagSelfHosted": "Self-hosted",
+  "tagFailover": "Failover",
+  "capGreeting": "Sapaan",
+  "capChat": "Chat",
+  "capAccounts": "Akun",
+  "altMeguriGreeting": "Layar sapaan Meguri dari mockup mobile",
+  "altMeguriChat": "Layar chat Meguri dari mockup mobile",
+  "altMeguriAccounts": "Layar akun provider Meguri dari mockup mobile",
+  "altMeguriSettings": "Layar pengaturan Meguri dari mockup mobile",
+  "metaMeguri": "Go · Infrastruktur AI",
+  "aboutTitle": "Tentang",
+  "aboutP1": "Saya <strong>Arief Rahmansyah</strong>, dikenal juga sebagai <strong>21xth Serenade</strong>. Saya membangun aplikasi web dan mobile fullstack, mendalami Android dan AOSP, dan menghabiskan banyak waktu membaca kode orang lain untuk mencari bug yang mereka lewatkan.",
+  "aboutP2": "PHP, WordPress, SQL, dan API adalah ladang buruan utama saya untuk riset bug bounty, diverifikasi di lab lokal sebelum apa pun dilaporkan. Di sisi produk, LilyBloom Music adalah tempat desain, timing lirik, dan batas platform Android bertemu.",
+  "aboutP3": "Jauh dari keyboard: anime, manga, dan Miku diputar berulang.",
+  "factBased": "Berbasis",
+  "factBasedVal": "Jakarta, Indonesia",
+  "factFocus": "Fokus",
+  "factFocusVal": "Android, riset keamanan",
+  "factPrev": "Sebelumnya",
+  "factPrevVal": "Kaigo, Chitose, Hokkaido",
+  "factOss": "Open source",
+  "certTitle": "Sertifikasi",
+  "certDate": "EC-Council · 12 Feb 2024",
+  "certEheSub": "Sertifikat penyelesaian EHE.",
+  "certDfeSub": "Sertifikat penyelesaian DFE.",
+  "certNdeSub": "Sertifikat penyelesaian NDE.",
+  "journeyTitle": "<span class=\"serif\">Perjalanan</span>",
+  "tl1Date": "2026, Sekarang",
+  "tl1Title": "Pengembang Android dan Peneliti Keamanan, Jakarta",
+  "tl1Desc": "Kembali di Indonesia. Merilis LilyBloom Music, mengaudit kode WordPress dan API untuk program bug bounty, dan membangun tools keamanan secara terbuka.",
+  "tl2Date": "2025, Apr 2026",
+  "tl2Title": "Profesional Kaigo, Chitose, Hokkaido",
+  "tl2Desc": "Bekerja di perawatan intensif di Jepang. Membentuk ketahanan mental, komunikasi lintas budaya, dan empati mendalam terhadap pengguna. Kembali ke Jepang tetap menjadi rencana jangka panjang.",
+  "tl3Date": "2021, 2024",
+  "tl3Title": "Modder Frontend dan Sistem",
+  "tl3Desc": "Framework UI modern, pengerasan lingkungan dual-boot, device tree Android dan AOSP, dan modding workspace hardware.",
+  "contactKicker": "05 · Kontak",
+  "contactTitle": "Mari bangun<br><span class=\"serif\">sesuatu yang jujur.</span>",
+  "contactP": "Terbuka untuk pengembangan Android, riset keamanan, dan pekerjaan freelance. Cara tercepat menghubungi saya adalah email.",
+  "footerCity": "Jakarta"
+ },
+ "ja": {
+  "metaTitle": "Arief Rahmansyah · Android開発者・セキュリティ研究者",
+  "metaDesc": "Arief Rahmansyah、21xth Serenadeとしても知られています。Android開発者・セキュリティ研究者。LilyBloom Musicの作者。",
+  "skip": "作品一覧へスキップ",
+  "navWork": "作品",
+  "navAbout": "私について",
+  "navJourney": "これまで",
+  "navContact": "連絡先",
+  "themeLabel": "テーマを切り替える",
+  "langLabel": "言語を選択",
+  "heroRole": "Android開発者 · セキュリティ研究者 · ジャカルタ、インドネシア",
+  "alias": "21xth Serenade としても知られています",
+  "lead": "ホーム画面に残したくなるAndroidアプリを作り、他人のコードを読んで見落とされたバグを探しています。以前は北海道千歳市で介護職として働き、現在はジャカルタに戻ってオープンに開発しています。",
+  "heroWork": "作品一覧",
+  "emailMe": "メールする",
+  "workTitle": "選ばれた<span class=\"serif\">作品</span>",
+  "lilyDesc": "Android向けの洗練されたYouTube Musicクライアント。BitChordからフォークし、歌詞を中心に再構築しました。同期カラオケ歌詞、他アプリの上に表示されるFloating Lyrics、カスタムDynamic Island、アンビエントロック画面、ポスタースタジオ、5つのプログラミング言語で描画される歌詞動画。無料でオープンソース、機能制限はありません。",
+  "statDownloads": "ダウンロード数",
+  "statLatest": "最新リリース",
+  "statLanguages": "言語",
+  "statSystem": "システム",
+  "capPlayer": "プレーヤー",
+  "altPlayer": "LilyBloom Musicのプレーヤー画面",
+  "altFloating": "LilyBloomのFloating Lyrics画面",
+  "altIsland": "LilyBloomのDynamic Island画面",
+  "altPoster": "LilyBloomのPoster Studio画面",
+  "linkWebsite": "ウェブサイト ↗",
+  "metaLily": "Android · オープンソース<br>GPL-3.0",
+  "ariaDesc": "Android向けのKaliツール。Termuxからフォークしました。ネイティブアプリにセキュリティツールの全カタログを収録し、互換性ラベルは情報としてのみ表示され、制限にはなりません。",
+  "capWelcome": "ようこそ",
+  "capCatalog": "カタログ",
+  "capTerminal": "ターミナル",
+  "capSettings": "設定",
+  "altAriaWelcome": "RuangモックアップのAriaForgeようこそ画面",
+  "altAriaCatalog": "RuangモックアップのAriaForgeツールカタログ",
+  "altAriaTerminal": "RuangモックアップのAriaForgeターミナル",
+  "altAriaSettings": "RuangモックアップのAriaForge設定画面",
+  "metaAria": "Android · セキュリティツール",
+  "cantDesc": "186モジュールを備えたモジュール式セキュリティフレームワーク。対話型CLI「canta」とローカルWeb GUIを搭載。一つのフレームワーク、多くの分岐。",
+  "cantCap": "ウェブサイトのモックアップ",
+  "altCant": "Cantarella Frameworkのウェブサイトモックアップ",
+  "metaCant": "セキュリティフレームワーク",
+  "wpDesc": "決定的なWordPressプラグインおよびテーマのセキュリティ監査ツール。AIもAPIキーも不要。取得、静的解析、ラボでの検証、厳格な判定、Patchstack向けレポートの下書きまで。",
+  "tagStatic": "静的解析",
+  "tagBugBounty": "バグバウンティ",
+  "wpCap": "GUIダッシュボード",
+  "altWp": "wp-auditのGUIダッシュボード",
+  "metaWp": "WordPress · 監査ツール",
+  "meguriDesc": "Goで書かれた、軽量でセルフホスト可能なマルチプロバイダーAIルーター。キーローテーションとフェイルオーバーに対応。多くのプロバイダーの前に立つ一つのエンドポイント。",
+  "tagSelfHosted": "セルフホスト",
+  "tagFailover": "フェイルオーバー",
+  "capGreeting": "挨拶",
+  "capChat": "チャット",
+  "capAccounts": "アカウント",
+  "altMeguriGreeting": "モバイルモックアップのMeguri挨拶画面",
+  "altMeguriChat": "モバイルモックアップのMeguriチャット画面",
+  "altMeguriAccounts": "モバイルモックアップのMeguriプロバイダーアカウント画面",
+  "altMeguriSettings": "モバイルモックアップのMeguri設定画面",
+  "metaMeguri": "Go · AIインフラ",
+  "aboutTitle": "私について",
+  "aboutP1": "私は<strong>Arief Rahmansyah</strong>、<strong>21xth Serenade</strong>としても知られています。フルスタックのWebおよびモバイルアプリを開発し、AndroidとAOSPを掘り下げ、他人のコードを読んで見落とされたバグを探すことに多くの時間を費やしています。",
+  "aboutP2": "PHP、WordPress、SQL、APIがバグバウンティ調査の主な狩場で、報告前にローカルラボで検証します。プロダクト面では、LilyBloom Musicがデザイン、歌詞タイミング、Androidプラットフォームの制約が出会う場所です。",
+  "aboutP3": "キーボードから離れたときは、アニメ、マンガ、そしてミクをリピート。",
+  "factBased": "拠点",
+  "factBasedVal": "ジャカルタ、インドネシア",
+  "factFocus": "専門分野",
+  "factFocusVal": "Android、セキュリティ研究",
+  "factPrev": "以前",
+  "factPrevVal": "介護、北海道千歳市",
+  "factOss": "オープンソース",
+  "certTitle": "資格",
+  "certDate": "EC-Council · 2024年2月12日",
+  "certEheSub": "EHE修了証明書。",
+  "certDfeSub": "DFE修了証明書。",
+  "certNdeSub": "NDE修了証明書。",
+  "journeyTitle": "これまでの<span class=\"serif\">歩み</span>",
+  "tl1Date": "2026年、現在",
+  "tl1Title": "Android開発者・セキュリティ研究者、ジャカルタ",
+  "tl1Desc": "インドネシアに戻りました。LilyBloom Musicをリリースし、バグバウンティプログラム向けにWordPressとAPIのコードを監査し、セキュリティツールをオープンに開発しています。",
+  "tl2Date": "2025年、2026年4月",
+  "tl2Title": "介護専門職、北海道千歳市",
+  "tl2Desc": "日本で集中的な介護業務に従事。精神的な強さ、異文化コミュニケーション、深いユーザー共感を培いました。日本に戻ることが長期的な計画です。",
+  "tl3Date": "2021年、2024年",
+  "tl3Title": "フロントエンドおよびシステムモッダー",
+  "tl3Desc": "モダンなUIフレームワーク、デュアルブート環境の強化、AndroidとAOSPのデバイスツリー、ハードウェアワークスペースの改造。",
+  "contactKicker": "05 · 連絡先",
+  "contactTitle": "正直なものを<br><span class=\"serif\">一緒に作りましょう。</span>",
+  "contactP": "Android開発、セキュリティ研究、フリーランスの仕事を受け付けています。最も早く連絡できるのはメールです。",
+  "footerCity": "ジャカルタ"
+ }
+};
+  var LOCALES = {en:'en-US', id:'id-ID', ja:'ja-JP'};
+  var dlTotal = null;
+  function ensureJaFont(){
+    if(document.getElementById('notoSansJp'))return;
+    var l=document.createElement('link');l.id='notoSansJp';l.rel='stylesheet';
+    l.href='https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap';
+    document.head.appendChild(l);
+  }
+  function formatDownloads(lang){
+    if(dlTotal===null)return;
+    document.getElementById('dlCount').textContent=new Intl.NumberFormat(LOCALES[lang]||'en-US').format(dlTotal);
+  }
+  function applyLang(lang){
+    if(!I18N[lang])lang='en';
+    var dict=I18N[lang];
+    document.documentElement.lang=lang;
+    document.documentElement.dataset.lang=lang;
+    if(lang==='ja')ensureJaFont();
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var v=dict[el.getAttribute('data-i18n')];if(v!=null)el.textContent=v;
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach(function(el){
+      var v=dict[el.getAttribute('data-i18n-html')];if(v!=null)el.innerHTML=v;
+    });
+    document.querySelectorAll('[data-i18n-alt]').forEach(function(el){
+      var v=dict[el.getAttribute('data-i18n-alt')];if(v!=null)el.setAttribute('alt',v);
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function(el){
+      var v=dict[el.getAttribute('data-i18n-aria')];if(v!=null)el.setAttribute('aria-label',v);
+    });
+    document.title=dict.metaTitle;
+    var meta=document.querySelector('meta[name="description"]');
+    if(meta)meta.setAttribute('content',dict.metaDesc);
+    document.getElementById('langCurrent').textContent=lang.toUpperCase();
+    document.querySelectorAll('[data-lang-option]').forEach(function(el){
+      el.setAttribute('aria-checked', el.getAttribute('data-lang-option')===lang ? 'true' : 'false');
+    });
+    formatDownloads(lang);
+    document.documentElement.classList.remove('i18n-pending');
+  }
+  var langBtn=document.getElementById('langBtn');
+  var langMenu=document.getElementById('langMenu');
+  function closeMenu(){langMenu.classList.remove('open');langBtn.setAttribute('aria-expanded','false');}
+  langBtn.addEventListener('click',function(e){
+    e.stopPropagation();
+    var open=langMenu.classList.toggle('open');
+    langBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  document.addEventListener('click',function(e){
+    if(!langMenu.contains(e.target))closeMenu();
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&langMenu.classList.contains('open')){closeMenu();langBtn.focus();}
+  });
+  langMenu.querySelectorAll('[data-lang-option]').forEach(function(el){
+    el.addEventListener('click',function(){
+      var lang=el.getAttribute('data-lang-option');
+      try{localStorage.setItem('portfolio-lang',lang);}catch(e){}
+      applyLang(lang);
+      closeMenu();
+      langBtn.focus();
+    });
+  });
+  applyLang(document.documentElement.dataset.lang||'en');
   var btn=document.getElementById('themeBtn');
   function current(){var t=document.documentElement.dataset.theme;if(t)return t;return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
   btn.addEventListener('click',function(){var next=current()==='dark'?'light':'dark';document.documentElement.dataset.theme=next;try{localStorage.setItem('portfolio-theme',next);}catch(e){}});
@@ -308,7 +682,8 @@ h1,h2,h3{text-wrap:balance}
     .then(function(rels){
       if(!Array.isArray(rels)||!rels.length)return;
       var total=0;rels.forEach(function(rel){(rel.assets||[]).forEach(function(a){total+=a.download_count||0;});});
-      document.getElementById('dlCount').textContent=new Intl.NumberFormat('en-US').format(total);
+      dlTotal=total;
+      formatDownloads(document.documentElement.dataset.lang||'en');
       document.getElementById('dlVersion').textContent=rels[0].tag_name;
     }).catch(function(){document.getElementById('dlCount').textContent='500+';});
 })();
