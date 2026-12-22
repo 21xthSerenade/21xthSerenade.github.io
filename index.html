@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arief Rahmansyah · Android Developer and Security Researcher</title>
+<meta name="theme-color" content="#0a0a09">
 <meta name="description" content="Arief Rahmansyah, also known as 21xth Serenade. Android developer and security researcher. Creator of LilyBloom Music.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23111'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle' fill='%23fff' font-family='Georgia'%3EA%3C/text%3E%3C/svg%3E">
 <script>
@@ -86,9 +87,32 @@ footer{padding:2.2rem 0 3rem;color:var(--faint);font-size:.9rem;display:flex;fle
 [data-reveal].in{opacity:1;transform:none}
 @media(max-width:820px){.grid,.two,.certs{grid-template-columns:1fr}.shots{grid-template-columns:repeat(2,1fr)}.tl{grid-template-columns:1fr;gap:.5rem}.nav nav a:not(:last-child){display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}[data-reveal]{opacity:1;transform:none;transition:none}.btn,.card{transition:none}}
+
+/* index list layout */
+html{color-scheme:light dark}
+:focus-visible{outline:2px solid var(--text);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px;top:0;background:var(--inv-bg);color:var(--inv-text);padding:.7rem 1.2rem;z-index:20}
+.skip:focus{left:1rem;top:1rem}
+h1,h2,h3{text-wrap:balance}
+.stat b{font-variant-numeric:tabular-nums}
+.index{border-top:1px solid var(--text)}
+.row{display:grid;grid-template-columns:72px 1fr auto;gap:clamp(1rem,3vw,2.5rem);padding:clamp(1.6rem,3.5vw,2.6rem) 0;border-bottom:1px solid var(--border);align-items:start}
+.row .num{font-family:"IBM Plex Mono",monospace;font-size:.85rem;color:var(--faint);padding-top:.55rem}
+.row h3{font-size:clamp(1.9rem,4.5vw,3.2rem);letter-spacing:-.03em;line-height:1.02}
+.row h3 a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.row p{color:var(--muted);max-width:640px;margin-top:.7rem}
+.row .meta{text-align:right;color:var(--muted);font-size:.92rem;padding-top:.55rem;white-space:nowrap}
+.row .meta .go{display:block;margin-top:.8rem;font-weight:600;color:var(--text)}
+.row .tags{margin-top:1rem}
+.row-shots{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:1.8rem;max-width:860px}
+.row-shots img{width:100%;height:auto;display:block}
+.row-shots figcaption{margin-top:.5rem;text-align:center}
+.row-links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.4rem}
+@media(max-width:700px){.row{grid-template-columns:44px 1fr}.row .meta{grid-column:2;text-align:left;padding-top:0}.row-shots{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
+<a class="skip" href="#work">Skip to selected work</a>
 <header>
   <div class="wrap nav">
     <a class="logo" href="#top">Arief Rahmansyah <span>/ 21xth Serenade</span></a>
@@ -119,60 +143,68 @@ footer{padding:2.2rem 0 3rem;color:var(--faint);font-size:.9rem;display:flex;fle
     <div class="wrap">
       <div class="sec-head" data-reveal><p class="mono">01</p><h2>Selected <span class="serif">work</span></h2></div>
 
-      <article class="flagship" data-reveal>
-        <div class="flagship-body">
-          <p class="mono">Flagship · Android · Open Source · GPL-3.0</p>
-          <h3>LilyBloom <span class="serif">Music</span></h3>
-          <p><em class="serif" style="font-size:1.25em">Your sound in bloom.</em> An elegant YouTube Music client for Android, forked from BitChord and rebuilt around lyrics: synced karaoke lines, Floating Lyrics over other apps, a custom Dynamic Island, ambient lock screen, a poster studio, and lyric videos rendered in five programming languages. Free, open source, no gated features.</p>
-          <div class="stats">
-            <div class="stat"><b id="dlCount">·</b><span class="mono">Downloads</span></div>
-            <div class="stat"><b id="dlVersion">v2.0.1</b><span class="mono">Latest release</span></div>
-            <div class="stat"><b>21</b><span class="mono">Languages</span></div>
-            <div class="stat"><b>Android 8+</b><span class="mono">System</span></div>
+      <div class="index">
+        <article class="row" data-reveal>
+          <p class="num">01</p>
+          <div>
+            <h3><a href="https://lilybloom-music.vercel.app" target="_blank" rel="noreferrer">LilyBloom <span class="serif">Music</span></a></h3>
+            <p><em class="serif" style="font-size:1.2em">Your sound in bloom.</em> An elegant YouTube Music client for Android, forked from BitChord and rebuilt around lyrics: synced karaoke lines, Floating Lyrics over other apps, a custom Dynamic Island, ambient lock screen, a poster studio, and lyric videos rendered in five programming languages. Free, open source, no gated features.</p>
+            <div class="stats" style="margin-bottom:0">
+              <div class="stat"><b id="dlCount">·</b><span class="mono">Downloads</span></div>
+              <div class="stat"><b id="dlVersion">v2.0.1</b><span class="mono">Latest release</span></div>
+              <div class="stat"><b>21</b><span class="mono">Languages</span></div>
+              <div class="stat"><b>Android 8+</b><span class="mono">System</span></div>
+            </div>
+            <div class="row-shots">
+              <figure><img src="assets/player.webp" alt="LilyBloom Music player" width="520" height="1113" loading="lazy"><figcaption class="mono">Player</figcaption></figure>
+              <figure><img src="assets/floating-lyrics.webp" alt="LilyBloom Floating Lyrics" width="520" height="1113" loading="lazy"><figcaption class="mono">Floating Lyrics</figcaption></figure>
+              <figure><img src="assets/dynamic-island.webp" alt="LilyBloom Dynamic Island" width="520" height="1113" loading="lazy"><figcaption class="mono">Dynamic Island</figcaption></figure>
+              <figure><img src="assets/poster-studio.webp" alt="LilyBloom Poster Studio" width="520" height="1113" loading="lazy"><figcaption class="mono">Poster Studio</figcaption></figure>
+            </div>
+            <div class="row-links">
+              <a class="btn primary" href="https://lilybloom-music.vercel.app" target="_blank" rel="noreferrer">Website ↗</a>
+              <a class="btn" href="https://lilybloom-music.vercel.app/wiki" target="_blank" rel="noreferrer">Wiki ↗</a>
+              <a class="btn" href="https://github.com/21xthSerenade/LilyBloom-Music" target="_blank" rel="noreferrer">GitHub ↗</a>
+            </div>
           </div>
-          <div class="links">
-            <a class="btn primary" href="https://lilybloom-music.vercel.app" target="_blank" rel="noreferrer">Website ↗</a>
-            <a class="btn" href="https://lilybloom-music.vercel.app/wiki" target="_blank" rel="noreferrer">Wiki ↗</a>
-            <a class="btn" href="https://github.com/21xthSerenade/LilyBloom-Music" target="_blank" rel="noreferrer">GitHub ↗</a>
+          <div class="meta">Android · Open source<br>GPL-3.0</div>
+        </article>
+        <article class="row" data-reveal>
+          <p class="num">02</p>
+          <div>
+            <h3><a href="https://github.com/21xthSerenade/AriaForge" target="_blank" rel="noreferrer">AriaForge</a></h3>
+            <p>Kali tools for Android, forked from Termux. A full catalog of security tooling in a native app, with compatibility labels as information only, never as a gate.</p>
+            <div class="tags"><span class="tag">Kotlin</span><span class="tag">Termux</span><span class="tag">GPL-3.0</span></div>
           </div>
-        </div>
-        <div class="shots">
-          <figure><img src="assets/player.webp" alt="LilyBloom Music player" loading="lazy"><figcaption class="mono">Player</figcaption></figure>
-          <figure><img src="assets/floating-lyrics.webp" alt="LilyBloom Floating Lyrics" loading="lazy"><figcaption class="mono">Floating Lyrics</figcaption></figure>
-          <figure><img src="assets/dynamic-island.webp" alt="LilyBloom Dynamic Island" loading="lazy"><figcaption class="mono">Dynamic Island</figcaption></figure>
-          <figure><img src="assets/poster-studio.webp" alt="LilyBloom Poster Studio" loading="lazy"><figcaption class="mono">Poster Studio</figcaption></figure>
-        </div>
-      </article>
-
-      <div class="grid">
-        <a class="card" href="https://github.com/21xthSerenade/AriaForge" target="_blank" rel="noreferrer" data-reveal>
-          <p class="mono">Android · Security Tools</p>
-          <h3>AriaForge</h3>
-          <p>Kali tools for Android, forked from Termux. A full catalog of security tooling in a native app, with compatibility labels as information only, never as a gate.</p>
-          <div class="tags"><span class="tag">Kotlin</span><span class="tag">Termux</span><span class="tag">GPL-3.0</span></div>
-          <span class="go">View on GitHub ↗</span>
-        </a>
-        <a class="card" href="https://github.com/21xthSerenade/cantarella-framework" target="_blank" rel="noreferrer" data-reveal>
-          <p class="mono">Security Framework · CLI</p>
-          <h3>Cantarella Framework</h3>
-          <p>A modular security framework with 186 modules, an interactive CLI called canta, and a local web GUI. One framework, many branches.</p>
-          <div class="tags"><span class="tag">CLI</span><span class="tag">Web GUI</span><span class="tag">Apache-2.0</span></div>
-          <span class="go">View on GitHub ↗</span>
-        </a>
-        <a class="card" href="https://github.com/21xthSerenade/wp-audit" target="_blank" rel="noreferrer" data-reveal>
-          <p class="mono">WordPress · Auditor</p>
-          <h3>wp-audit</h3>
-          <p>A deterministic WordPress plugin and theme security auditor. No AI, no API key. Fetch, static analysis, lab probes, strict-gate verdicts, and Patchstack-ready report drafts.</p>
-          <div class="tags"><span class="tag">WordPress</span><span class="tag">Static Analysis</span><span class="tag">Bug Bounty</span></div>
-          <span class="go">View on GitHub ↗</span>
-        </a>
-        <a class="card" href="https://github.com/21xthSerenade/meguri" target="_blank" rel="noreferrer" data-reveal>
-          <p class="mono">Go · AI Infrastructure</p>
-          <h3>meguri</h3>
-          <p>A lightweight, self-hosted multi-provider AI router with key rotation and failover, written in Go. One endpoint in front of many providers.</p>
-          <div class="tags"><span class="tag">Go</span><span class="tag">Self-hosted</span><span class="tag">Failover</span></div>
-          <span class="go">View on GitHub ↗</span>
-        </a>
+          <div class="meta">Android · Security tools<a class="go" href="https://github.com/21xthSerenade/AriaForge" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+        </article>
+        <article class="row" data-reveal>
+          <p class="num">03</p>
+          <div>
+            <h3><a href="https://github.com/21xthSerenade/cantarella-framework" target="_blank" rel="noreferrer">Cantarella Framework</a></h3>
+            <p>A modular security framework with 186 modules, an interactive CLI called canta, and a local web GUI. One framework, many branches.</p>
+            <div class="tags"><span class="tag">CLI</span><span class="tag">Web GUI</span><span class="tag">Apache-2.0</span></div>
+          </div>
+          <div class="meta">Security framework<a class="go" href="https://github.com/21xthSerenade/cantarella-framework" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+        </article>
+        <article class="row" data-reveal>
+          <p class="num">04</p>
+          <div>
+            <h3><a href="https://github.com/21xthSerenade/wp-audit" target="_blank" rel="noreferrer">wp-audit</a></h3>
+            <p>A deterministic WordPress plugin and theme security auditor. No AI, no API key. Fetch, static analysis, lab probes, strict-gate verdicts, and Patchstack-ready report drafts.</p>
+            <div class="tags"><span class="tag">WordPress</span><span class="tag">Static analysis</span><span class="tag">Bug bounty</span></div>
+          </div>
+          <div class="meta">WordPress · Auditor<a class="go" href="https://github.com/21xthSerenade/wp-audit" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+        </article>
+        <article class="row" data-reveal>
+          <p class="num">05</p>
+          <div>
+            <h3><a href="https://github.com/21xthSerenade/meguri" target="_blank" rel="noreferrer">meguri</a></h3>
+            <p>A lightweight, self-hosted multi-provider AI router with key rotation and failover, written in Go. One endpoint in front of many providers.</p>
+            <div class="tags"><span class="tag">Go</span><span class="tag">Self-hosted</span><span class="tag">Failover</span></div>
+          </div>
+          <div class="meta">Go · AI infrastructure<a class="go" href="https://github.com/21xthSerenade/meguri" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+        </article>
       </div>
     </div>
   </section>
