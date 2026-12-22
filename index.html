@@ -84,6 +84,14 @@ section{padding:clamp(64px,9vw,110px) 0;border-bottom:1px solid var(--border)}
 .two{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(2rem,6vw,5rem)}
 .two p{color:var(--muted);margin-bottom:1.1rem;max-width:640px}
 .two p strong{color:var(--text)}
+.about-layout{display:grid;grid-template-columns:minmax(240px,.72fr) 1.15fr .85fr;gap:clamp(1.8rem,4.5vw,4rem);align-items:start}
+.about-photo{margin:0}
+.about-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 32%;display:block;border:1px solid var(--border);border-radius:24px}
+.about-photo figcaption{margin-top:.7rem}
+.about-copy p{color:var(--muted);margin-bottom:1.1rem;max-width:640px}
+.about-copy p strong{color:var(--text)}
+@media(max-width:1020px){.about-layout{grid-template-columns:minmax(220px,.75fr) 1.25fr}.about-layout .facts{grid-column:1/-1}}
+@media(max-width:700px){.about-layout{grid-template-columns:1fr}.about-photo{max-width:420px}}
 .facts{border-top:1px solid var(--border)}
 .fact{display:flex;justify-content:space-between;gap:1.5rem;padding:1rem 0;border-bottom:1px solid var(--border)}
 .fact span{color:var(--muted);text-align:right}
@@ -261,8 +269,12 @@ html[lang="ja"] .mono,html[lang="ja"] .tag{text-transform:none;letter-spacing:.0
   <section id="about">
     <div class="wrap">
       <div class="sec-head" data-reveal><p class="mono">02</p><h2 data-i18n="aboutTitle">About</h2></div>
-      <div class="two">
-        <div data-reveal>
+      <div class="about-layout">
+        <figure class="about-photo" data-reveal>
+          <img src="assets/arief-rahmansyah.webp" alt="Arief Rahmansyah" width="900" height="900" loading="lazy">
+          <figcaption class="mono">Arief Rahmansyah · Tokyo</figcaption>
+        </figure>
+        <div class="about-copy" data-reveal>
           <p data-i18n-html="aboutP1">I'm <strong>Arief Rahmansyah</strong>, also known as <strong>21xth Serenade</strong>. I build fullstack web and mobile apps, dig into Android and AOSP, and spend a lot of time reading other people's code looking for the bug they missed.</p>
           <p data-i18n="aboutP2">PHP, WordPress, SQL, and APIs are my usual hunting ground for bug bounty research, verified in a local lab before anything gets reported. On the product side, LilyBloom Music is where design, lyrics timing, and Android platform limits all meet.</p>
           <p data-i18n="aboutP3">Away from the keyboard: anime, manga, and Miku on repeat.</p>
